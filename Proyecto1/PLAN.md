@@ -4,14 +4,16 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 
 ## 1. Preparación y carga · días 1–3
 - [x] Crear Proyecto1, control de versiones local y dependencias directas fijadas.
-- [ ] Verificar ZIP, LEEME.md, DICCIONARIO.md y sección B. Conservar originales por SHA-256. Validar CSV UTF-8, JSON, encabezados, claves y estructura de mapas.
-- [ ] Comparar inventario con 1 530 partidas, 138 234 estados lógicos y cinco mapas de 15 columnas por 13 filas. Investigar diferencias sin forzar los conteos.
+- [x] Verificar ZIP, LEEME.md, DICCIONARIO.md y sección B. Conservar originales por SHA-256. Validar CSV UTF-8, JSON, encabezados, claves y estructura de mapas.
+- [x] Comparar inventario con 1 530 partidas, 138 234 estados lógicos y cinco mapas de 15 columnas por 13 filas. Investigar diferencias sin forzar los conteos.
 
 ## 2. Integración y limpieza · días 1–6
-- [ ] En carga.py e integracion.py revisar games y game_metadata por partida_id, pacman_states por partida_id y turno, ghost_states también por fantasma, game_events por partida_id y evento_id, mapas por mapa_id.
-- [ ] Normalizar identidades según diccionario, resolver duplicados antes de unir, separar conflictos y verificar referencias en ambos sentidos. Convertir cuatro fantasmas en columnas. Agregar eventos conocidos al observar t según su semántica temporal. Prohibir productos cartesianos.
-- [ ] Auditar nulos, tipos mixtos, categorías, imposibles, extremos válidos, discrepancias y coordenadas transitables. Respetar -1 especial en dist_comida y dist_pildora. Nunca imputar claves, inventar etiquetas ni modificar pierde_vida.
-- [ ] Generar informe por fuente y variable antes/después, reglas justificadas, estados conservados, descartados y sin correspondencia. Conservar claves para trazabilidad.
+- [x] En carga.py, limpieza.py e integracion.py revisar games y game_metadata por partida_id, pacman_states por partida_id y turno, ghost_states también por fantasma, game_events por partida_id y evento_id, mapas por mapa_id.
+- [x] Normalizar identidades según diccionario, resolver duplicados antes de unir, detener la carga ante conflictos y verificar referencias en ambos sentidos. Convertir cuatro fantasmas en columnas. Agregar eventos conocidos al observar t según su semántica temporal. Prohibir productos cartesianos.
+- [x] Auditar nulos, tipos mixtos, categorías, imposibles, extremos válidos, discrepancias y coordenadas transitables. Respetar -1 especial en dist_comida y dist_pildora. Nunca imputar claves, inventar etiquetas ni modificar pierde_vida.
+- [x] Generar informe por fuente y variable antes/después, reglas justificadas, estados conservados, descartados y sin correspondencia. Conservar claves para trazabilidad.
+
+**Verificación v1.0.** Se conservaron 124 373 estados de 1 530 partidas. Se excluyeron 13 861 estados por posiciones inválidas o ausentes. El README detalla las reglas, los resultados y cómo reproducir los seis CSV locales.
 
 ## 3. Exploración, particiones y características · días 4–6
 - [ ] Fijar semilla y separar partidas completas 70/15/15. Registrar cantidades reales e intersecciones vacías. Reservar prueba interna hasta el cierre del modelo.

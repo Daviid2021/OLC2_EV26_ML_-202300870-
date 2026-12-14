@@ -4,7 +4,7 @@ import json
 from hashlib import sha256
 from io import BytesIO, StringIO
 from pathlib import Path, PurePosixPath
-from zipfile import ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import pandas as pd
 
@@ -16,6 +16,16 @@ CLAVES = {
     "game_events.csv": ["partida_id", "evento_id"],
 }
 ARCHIVOS = [*CLAVES, "maze_layouts.json", "DICCIONARIO.md", "LEEME.md"]
+CARPETA_LOCAL = Path(__file__).resolve().parents[2] / "GhostPredict_Estudiantes"
+
+
+def empaquetar(carpeta):
+    """Copiar los ocho archivos sin cambiar sus bytes. Fecha fija para un hash estable."""
+    salida = BytesIO()
+    with ZipFile(salida, "w") as paquete:
+        for nombre in ARCHIVOS:
+            paquete.writestr(ZipInfo(nombre), (carpeta / nombre).read_bytes(), compress_type=ZIP_DEFLATED)
+    return salida.getvalue()
 
 
 def guardar(datos, carpeta=Path(__file__).parent / "datos" / "originales"):

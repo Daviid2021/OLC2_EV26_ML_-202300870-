@@ -2,16 +2,21 @@ from zipfile import BadZipFile
 
 import streamlit as st
 
-from carga import auditar, cargar, guardar
+from carga import CARPETA_LOCAL, auditar, cargar, empaquetar, guardar
+from integracion import integrar
 
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
 st.header("Datos · inspección de fuentes")
 st.write("Carga el paquete de desarrollo para revisar sus claves y campos antes de integrar las tablas.")
-archivo = st.file_uploader("GhostPredict_Estudiantes.zip", type="zip")
-if archivo is None:
-    st.info("Se esperan cinco archivos CSV, los mapas JSON, el diccionario y las instrucciones.")
-    st.stop()
+local = CARPETA_LOCAL.is_dir() and st.checkbox("Usar la carpeta local GhostPredict_Estudiantes")
+if local:
+    st.caption(str(CARPETA_LOCAL))
+else:
+    archivo = st.file_uploader("GhostPredict_Estudiantes.zip", type="zip")
+    if archivo is None:
+        st.info("Se esperan cinco archivos CSV, los mapas JSON, el diccionario y las instrucciones.")
+        st.stop()
 
 
 @st.cache_data(show_spinner="Comprobando las fuentes…", max_entries=1)
@@ -22,7 +27,8 @@ def inspeccionar(datos):
 
 
 try:
-    huella, fuentes, variables, documentos = inspeccionar(archivo.getvalue())
+    datos = empaquetar(CARPETA_LOCAL) if local else archivo.getvalue()
+    huella, fuentes, variables, documentos = inspeccionar(datos)
 except (OSError, ValueError, BadZipFile, RuntimeError) as error:
     st.error(f"No se pudo procesar el paquete. {error}")
     st.stop()
@@ -43,3 +49,46 @@ for nombre, contenido in documentos.items():
             st.json(contenido)
         else:
             st.text(contenido)
+
+
+@st.cache_data(show_spinner="Validando dominios y uniendo fuentes…", max_entries=1)
+def procesar(datos):
+    tablas, textos = cargar(datos)
+    return integrar(tablas, textos["maze_layouts.json"])
+
+
+st.divider()
+st.header("Fase 2 · Integración y limpieza")
+if st.button("Integrar y validar", type="primary"):
+    st.session_state["paquete_integrado"] = huella
+if st.session_state.get("paquete_integrado") == huella:
+    try:
+        resultado = procesar(datos)
+    except (ValueError, KeyError, TypeError, IndexError) as error:
+        st.error(f"Revisa la estructura y el diccionario del paquete. Detalle — {error}")
+        st.stop()
+    base, descartes = resultado["estados"], resultado["descartes"]
+    a, b, c, d = st.columns(4)
+    a.metric("Partidas conservadas", f"{base.partida_id.nunique():,}")
+    b.metric("Estados únicos", f"{len(base)+len(descartes):,}")
+    c.metric("Conservados", f"{len(base):,}")
+    d.metric("Descartados", f"{len(descartes):,}")
+    st.caption("Un estado puede tener varias causas de descarte. Los duplicados se cuentan por separado.")
+    st.dataframe(descartes.iloc[:, 2:].sum().rename("Incidencias").to_frame())
+    for clave, titulo in [
+        ("fuentes_limpias", "Registros antes y después de deduplicar"),
+        ("variables_limpias", "Normalización y correcciones por campo"),
+        ("referencias", "Claves con y sin correspondencia"),
+        ("descartes", "Estados descartados y motivos"),
+        ("faltantes_integrados", "Faltantes tras la integración"),
+        ("estados", "Estados integrados"),
+    ]:
+        tabla = resultado[clave]
+        with st.expander(titulo, expanded=clave == "fuentes_limpias"):
+            if clave == "variables_limpias":
+                st.caption("Los nulos iniciales incluyen duplicados. Las demás cifras usan filas deduplicadas.")
+            if clave == "estados":
+                st.caption("Vista de las primeras 100 filas. El CSV incluye todas las filas y contiene metadatos de auditoría.")
+            st.dataframe(tabla.head(100), hide_index=True, use_container_width=True)
+            st.download_button(f"Descargar {titulo.lower()} · CSV", tabla.to_csv(index=False).encode("utf-8-sig"),
+                               clave+".csv", "text/csv", key=clave)
