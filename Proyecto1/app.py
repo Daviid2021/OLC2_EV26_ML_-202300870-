@@ -7,8 +7,8 @@ from integracion import integrar
 
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
-st.header("Datos · inspección de fuentes")
-st.write("Carga el paquete de desarrollo para revisar sus claves y campos antes de integrar las tablas.")
+vista = st.sidebar.radio("Sección", ["Datos", "Exploración"])
+st.header("Datos · inspección de fuentes" if vista == "Datos" else "Exploración · fase 3")
 local = CARPETA_LOCAL.is_dir() and st.checkbox("Usar la carpeta local GhostPredict_Estudiantes")
 if local:
     st.caption(str(CARPETA_LOCAL))
@@ -32,6 +32,39 @@ try:
 except (OSError, ValueError, BadZipFile, RuntimeError) as error:
     st.error(f"No se pudo procesar el paquete. {error}")
     st.stop()
+@st.cache_data(show_spinner="Validando dominios y uniendo fuentes…", max_entries=1)
+def procesar(datos):
+    tablas, textos = cargar(datos)
+    return integrar(tablas, textos["maze_layouts.json"])
+
+
+@st.cache_data(show_spinner="Analizando las partidas de entrenamiento…", max_entries=1)
+def explorar(datos):
+    from exploracion import preparar_eda
+
+    base = procesar(datos)["estados"]
+    tablas, textos = cargar(datos)
+    return preparar_eda(base, tablas, textos)
+
+
+if vista == "Exploración":
+    if st.session_state.get("paquete_integrado") != huella:
+        st.info("Primero pulsa Integrar y validar en Datos con este mismo paquete.")
+        st.stop()
+    from vista_exploracion import descargar, mostrar
+
+    try:
+        registro, resumen, analisis, calidad = explorar(datos)
+    except (ValueError, KeyError, TypeError) as error:
+        st.error(f"No fue posible analizar el paquete. {error}")
+        st.stop()
+    with st.expander("Particiones por partida y control de fuga"):
+        st.dataframe(resumen)
+        st.caption(f"Semilla {registro.semilla.iloc[0]} · 0 partidas compartidas · prueba reservada")
+        descargar(registro, "particiones")
+    mostrar(*analisis, *calidad)
+    st.stop()
+
 st.caption(f"SHA-256 del original · {huella}")
 st.subheader("Inventario antes de la limpieza")
 st.dataframe(fuentes, hide_index=True, use_container_width=True)
@@ -49,12 +82,6 @@ for nombre, contenido in documentos.items():
             st.json(contenido)
         else:
             st.text(contenido)
-
-
-@st.cache_data(show_spinner="Validando dominios y uniendo fuentes…", max_entries=1)
-def procesar(datos):
-    tablas, textos = cargar(datos)
-    return integrar(tablas, textos["maze_layouts.json"])
 
 
 st.divider()

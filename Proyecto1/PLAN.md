@@ -16,14 +16,17 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 **Verificación v1.0.** Se conservaron 124 373 estados de 1 530 partidas. Se excluyeron 13 861 estados por posiciones inválidas o ausentes. El README detalla las reglas, los resultados y cómo reproducir los seis CSV locales.
 
 ## 3. Exploración, particiones y características · días 4–6
-- [ ] Fijar semilla y separar partidas completas 70/15/15. Registrar cantidades reales e intersecciones vacías. Reservar prueba interna hasta el cierre del modelo.
-- [ ] En Exploración calcular vistas dinámicas sobre entrenamiento. Mostrar dimensiones, tipos, faltantes y duplicados por fuente, distribución del objetivo por mapa y estrategia de movimiento, histogramas y descriptivos numéricos, matriz de correlaciones, categorías y comparaciones por clase. Interpretar patrones, redundancias y sesgos.
-- [ ] Registrar qué variables se conservan, transforman o descartan y por qué. Excluir semillas e identificadores. Comparar con y sin selección usando estadísticas, criterio del dominio y una técnica cuantitativa. Exigir entradas reproducibles desde la interfaz sin conocer acciones futuras.
-- [ ] Documentar el tratamiento de recursos ausentes y grupos de fantasmas vacíos. Verificar coordenadas desde (0,0) arriba a la izquierda, x columna, y fila, movimiento ortogonal sin túneles, # pared y punto transitable.
-- [ ] Justificar lista de variables disponibles en t. Excluir identificadores como predictores, resultados finales, eventos futuros y derivados de la etiqueta. Comparar selección cuantitativa dentro de cada fold.
-- [ ] En distancias.py comparar experimentalmente Manhattan y BFS sobre celdas transitables. Crear y justificar al menos tres características nuevas y reutilizar el cálculo en inferencia.
+- [x] Fijar semilla y separar partidas completas 70/15/15. Registrar cantidades reales e intersecciones vacías. Reservar prueba interna hasta el cierre del modelo.
+- [x] En Exploración calcular vistas dinámicas sobre entrenamiento. Mostrar dimensiones, tipos, faltantes y duplicados por fuente, distribución del objetivo por mapa y estrategia de movimiento, histogramas y descriptivos numéricos, matriz de correlaciones, categorías y comparaciones por clase. Interpretar patrones, redundancias y sesgos.
+- [x] Registrar qué variables se conservan, transforman o descartan y por qué. Excluir semillas e identificadores. Analizar la asociación con ANOVA, estadísticas y criterio del dominio. Exigir entradas reproducibles desde la interfaz sin conocer acciones futuras.
+- [x] Documentar el tratamiento de recursos ausentes y grupos de fantasmas vacíos. Verificar coordenadas desde (0,0) arriba a la izquierda, x columna, y fila, movimiento ortogonal sin túneles, # pared y punto transitable.
+- [x] Justificar lista de variables disponibles en t. Excluir identificadores como predictores, resultados finales, eventos futuros y derivados de la etiqueta. Separar el análisis descriptivo del ajuste de selección.
+- [x] En distancias.py comparar experimentalmente Manhattan y BFS sobre celdas transitables. Crear y justificar al menos tres características nuevas y probar la transformación con una fila sin etiqueta.
+
+**Verificación v1.0.** Se asignaron 1 071, 229 y 230 partidas sin intersecciones. Solo se exploraron los 87 562 estados de entrenamiento. Se compararon los cuatro fantasmas en cada uno de los cinco mapas. Una prueba con datos de ejemplo comprueba que modificar las etiquetas y posiciones reservadas para validación y prueba deja intacto el análisis de entrenamiento. Los hallazgos se documentan en README.md.
 
 ## 4. Entrenamiento y ajuste · días 7–9
+- [ ] Comparar los modelos con y sin selección dentro de los folds, y evaluar las variantes Manhattan y BFS con las mismas partidas.
 - [ ] En entrenamiento.py mantener particiones constantes para preprocesamiento básico válido, limpieza ampliada, selección y características nuevas con ajuste. Registrar los 12 resultados y el clasificador mayoritario.
 - [ ] Usar al menos tres folds por partida y tres configuraciones por modelo. Logística con C, ponderación y escalado. Árbol con max_depth, min_samples_leaf y max_leaf_nodes. Random Forest con n_estimators, max_depth y max_features.
 - [ ] Ajustar imputación, codificación, escalado, selección y eventual balanceo solo en entrenamiento de cada fold. Registrar parámetros, semillas, tiempos y resultados. Justificar selección y umbral en validación.
@@ -34,7 +37,7 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 
 ## 6. Interfaz local · días 10–12
 - [ ] Completar en app.py Datos, Exploración, Entrenamiento con configuración y progreso, Evaluación con exportación y Predicción.
-- [ ] Editor gráfico de los cinco mapas, posiciones, direcciones, vulnerabilidad, recursos y demás campos del modelo. Permitir fantasmas juntos. Bloquear estados inválidos con mensajes concretos. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre. Sin simulación ni juego.
+- [ ] Reutilizar caracteristicas de distancias.py para inferencia. Editor gráfico de los cinco mapas, posiciones, direcciones, vulnerabilidad, recursos y demás campos del modelo. Permitir fantasmas juntos. Bloquear estados inválidos con mensajes concretos. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre. Sin simulación ni juego.
 
 ## 7. Pruebas y entrega · días 13–14
 - [ ] Probar carga, validación, ausencia de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas.

@@ -60,3 +60,57 @@ Las uniones conservaron los 138 234 estados lógicos. No hubo referencias huérf
 - Los identificadores se conservan para trazabilidad. Los campos finales y la semilla quedan fuera de la unión. Las columnas de sesión y los historiales permiten auditar los cruces. La tabla integrada contiene la etiqueta y **no debe usarse completa como entrada al modelo**.
 
 Los archivos `fuentes_limpias.csv`, `variables_limpias.csv`, `referencias.csv`, `descartes.csv` y `faltantes_integrados.csv` explican los cambios en `estados.csv`. El informe por variable separa nulos originales, valores fuera del dominio, normalizaciones y correcciones entre fuentes. Los faltantes finales se cuentan después de descartar estados.
+
+## Fase 3 · Exploración, particiones y características
+
+En **Datos**, carga el paquete e intégralo. Abre **Exploración** en la barra lateral. La sección de particiones permite descargar la asignación por partida. Los controles de calidad por fuente en esta vista se calculan sobre los archivos originales filtrados a las partidas de entrenamiento. Las gráficas utilizan los estados conservados de esas partidas.
+
+Desde la raíz del repositorio puedes reproducir las tablas con la carpeta de desarrollo local.
+
+```powershell
+.\.python\python.exe Proyecto1/exploracion.py
+```
+
+Los CSV quedan en `Proyecto1/datos/fase3/<sha256>/`. Conserva `particiones.csv` para los experimentos. Se ordenan los identificadores únicos y se separan aleatoriamente con semilla 2026, primero el 70 % para entrenar y luego la mitad del resto para validación. El redondeo asigna la partida sobrante a prueba. Cada partida pertenece a un solo conjunto, independientemente del orden de las filas.
+
+| Conjunto | Partidas | Estados |
+|---|---:|---:|
+| Entrenamiento | 1 071 | 87 562 |
+| Validación | 229 | 18 268 |
+| Prueba interna | 230 | 18 543 |
+
+### Hallazgos en entrenamiento
+
+De los 87 562 estados, 28 161 presentan una pérdida de vida dentro de la ventana (32,16 %). Una métrica global de aciertos puede ocultar pérdidas sin alerta dada la frecuencia de la clase negativa. En M04 la tasa fue 39,70 % y en M03 fue 29,40 %. La estrategia recolector registró 39,01 % y la híbrida 26,83 %. Las partidas largas pesan más y las ventanas cercanas comparten transiciones. Estas asociaciones requieren comprobar su generalización en partidas independientes.
+
+Con cero amenazas a cuatro pasos o menos, la tasa fue 16,26 %. Con una amenaza fue 61,94 %. El conteo obtuvo el mayor F de ANOVA en la transformación BFS. El grupo con cuatro amenazas reúne solo 229 estados y su tasa tiene menos respaldo. La correlación entre comida y píldoras restantes es aproximadamente 0,78. Ambas disminuyen a medida que se recogen recursos. Se conservarán como candidatas para contrastar su utilidad en la fase 4.
+
+### Distancias y variables
+
+La función `caracteristicas` de `distancias.py` recibe una o varias filas sin necesitar etiqueta. El origen está arriba a la izquierda. Cada paso cambia una sola coordenada y no hay túneles. Manhattan suma las diferencias absolutas. BFS recorre los vecinos transitables por niveles con costo unitario y reutiliza caminos calculados únicamente desde la geometría del mapa.
+
+| Fantasma | Media Manhattan | Media BFS | Estados donde Manhattan subestima |
+|---|---:|---:|---:|
+| Blinky | 13,14 | 16,55 | 69,09 % |
+| Pinky | 8,78 | 14,21 | 67,07 % |
+| Inky | 6,69 | 7,91 | 32,66 % |
+| Clyde | 7,49 | 9,25 | 43,90 % |
+
+Las paredes afectan especialmente la distancia a Pinky, con 5,43 pasos adicionales en promedio. La distancia mínima registrada difiere del mínimo BFS en 2 224 estados. Se conserva la medición original para auditoría. La comparación de rendimiento predictivo entre los dos métodos corresponde al entrenamiento.
+
+En **Exploración → Distancias**, selecciona un mapa o la opción **Todos**. El gráfico, la tabla y los recuentos se actualizan con el mismo filtro. El archivo `distancias_por_mapa.csv` contiene las 20 combinaciones de mapa y fantasma. La mayor diferencia media se encontró para Pinky en M02. En los 18 517 estados de entrenamiento de ese mapa, Manhattan promedió 8,97 pasos y BFS 22,03. Manhattan subestimó el recorrido en el 93,25 % de los casos. Esta diferencia muestra cuánto influyen los obstáculos en la distancia medida.
+
+| Campos | Decisión y motivo |
+|---|---|
+| Posiciones, direcciones y vulnerabilidad | Se conservan como entradas observables que se pueden configurar en el editor. |
+| Vidas, puntuación, conteos de recursos y tiempo de poder | Describen el estado actual y se pueden ingresar directamente. |
+| Mapa | Se consulta para las rutas y salidas. Su identificador se excluye de los predictores. |
+| Distancias a los cuatro fantasmas | Se recalculan con el método elegido para mantener la misma transformación en un estado nuevo. |
+| Mínimos de amenazas y vulnerables | Separan peligro de oportunidades. Un grupo ausente recibe −1. La distancia cero representa coincidencia de posiciones. |
+| Amenazas a cuatro pasos y salidas | Miden presión local y alternativas de movimiento. Se cuentan solo fantasmas normales y vecinos transitables, respectivamente. |
+| Distancias a recursos | El −1 indica agotamiento y el nulo indica una medición faltante. Se excluyen del modelo porque los conteos por sí solos no permiten reconstruir las posiciones restantes. |
+| Identificadores, turno, semilla, etiqueta y resultados finales | Solo trazabilidad, supervisión o auditoría. Ninguno entra en la matriz predictora. |
+| Historial, configuración de partida, estrategia y sesión | Se reservan para auditoría y análisis por grupos. El editor solo necesita el estado actual. |
+| Poder activo, movimientos válidos y agregados registrados | Redundantes con el tiempo de poder, los vecinos o las distancias recalculadas. |
+
+El análisis ANOVA compara las medias de cada variable entre clases respecto a la variabilidad interna. Las categorías se expanden en indicadores. El orden obtenido es exploratorio y puede favorecer variables redundantes. La fase 4 deberá ajustar el selector dentro de cada fold y comparar con y sin selección sin reutilizar la clasificación global del EDA.
