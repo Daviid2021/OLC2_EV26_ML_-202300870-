@@ -1,0 +1,54 @@
+# GhostPredict | Plan de implementación y verificación
+
+Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una prueba con datos de ejemplo solo valida código. El cumplimiento se verifica con el paquete oficial y la rúbrica. Falta cotejar la sección B de la página 7 y las instrucciones administrativas de las páginas 1 a 3.
+
+## 1. Preparación y carga · días 1–3
+- [x] Crear Proyecto1, control de versiones local y dependencias directas fijadas.
+- [ ] Verificar ZIP, LEEME.md, DICCIONARIO.md y sección B. Conservar originales por SHA-256. Validar CSV UTF-8, JSON, encabezados, claves y estructura de mapas.
+- [ ] Comparar inventario con 1 530 partidas, 138 234 estados lógicos y cinco mapas de 15 columnas por 13 filas. Investigar diferencias sin forzar los conteos.
+
+## 2. Integración y limpieza · días 1–6
+- [ ] En carga.py e integracion.py revisar games y game_metadata por partida_id, pacman_states por partida_id y turno, ghost_states también por fantasma, game_events por partida_id y evento_id, mapas por mapa_id.
+- [ ] Normalizar identidades según diccionario, resolver duplicados antes de unir, separar conflictos y verificar referencias en ambos sentidos. Convertir cuatro fantasmas en columnas. Agregar eventos conocidos al observar t según su semántica temporal. Prohibir productos cartesianos.
+- [ ] Auditar nulos, tipos mixtos, categorías, imposibles, extremos válidos, discrepancias y coordenadas transitables. Respetar -1 especial en dist_comida y dist_pildora. Nunca imputar claves, inventar etiquetas ni modificar pierde_vida.
+- [ ] Generar informe por fuente y variable antes/después, reglas justificadas, estados conservados, descartados y sin correspondencia. Conservar claves para trazabilidad.
+
+## 3. Exploración, particiones y características · días 4–6
+- [ ] Fijar semilla y separar partidas completas 70/15/15. Registrar cantidades reales e intersecciones vacías. Reservar prueba interna hasta el cierre del modelo.
+- [ ] En Exploración documentar calidad, estadísticas, distribución de clases y variables, correlaciones, comparaciones e interpretación sobre entrenamiento. Revisar mínimos de sección B.
+- [ ] Justificar lista de variables disponibles en t. Excluir identificadores como predictores, resultados finales, eventos futuros y derivados de la etiqueta. Comparar selección cuantitativa dentro de cada fold.
+- [ ] En distancias.py comparar experimentalmente Manhattan y BFS sobre celdas transitables. Crear y justificar al menos tres características nuevas y reutilizar el cálculo en inferencia.
+
+## 4. Entrenamiento y ajuste · días 7–9
+- [ ] En entrenamiento.py mantener particiones constantes para preprocesamiento básico válido, limpieza ampliada, selección y características nuevas con ajuste. Registrar los 12 resultados y el clasificador mayoritario.
+- [ ] Usar al menos tres folds por partida y tres configuraciones por modelo. Logística con C, ponderación y escalado. Árbol con max_depth, min_samples_leaf y max_leaf_nodes. Random Forest con n_estimators, max_depth y max_features.
+- [ ] Ajustar imputación, codificación, escalado, selección y eventual balanceo solo en entrenamiento de cada fold. Registrar parámetros, semillas, tiempos y resultados. Justificar selección y umbral en validación.
+
+## 5. Evaluación y persistencia · días 10–12
+- [ ] Medir accuracy, precision, recall, F1 y ROC-AUC para clase positiva, matriz y distribución. Interpretar falsos positivos y negativos, errores por mapa o estrategia y limitaciones. Exportar CSV y PDF.
+- [ ] Congelar modelo, transformaciones, orden, metadatos y umbral. Comparar probabilidades antes y después de recargar. Evaluar una sola solución en prueba interna. La evaluación privada se ejecuta durante la calificación sin reajuste.
+
+## 6. Interfaz local · días 10–12
+- [ ] Completar en app.py Datos, Exploración, Entrenamiento con configuración y progreso, Evaluación con exportación y Predicción.
+- [ ] Editor gráfico de los cinco mapas, posiciones, direcciones, vulnerabilidad, recursos y demás campos del modelo. Permitir fantasmas juntos. Bloquear estados inválidos con mensajes concretos. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre. Sin simulación ni juego.
+
+## 7. Pruebas y entrega · días 13–14
+- [ ] Probar carga, validación, ausencia de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas.
+- [ ] Completar README, manual técnico con decisiones y evidencia, manual de usuario con capturas y errores frecuentes, artefacto, reportes y registro experimental.
+- [ ] Verificar repositorio privado (nombre propuesto OLC2_EV26_ML_<carnet>), acceso del auxiliar, Release v1.0.0 con artefactos y enlace por UEDI antes del cierre oficial. No publicar datos privados. Trabajo individual con historial Git.
+
+## Control de rúbrica
+
+| Criterio | Puntos | Fases |
+|---|---:|---|
+| Integración | 4 | 1–2 |
+| Limpieza y validación | 6 | 2 |
+| EDA | 4 | 3 |
+| Selección | 4 | 3–4 |
+| Ingeniería | 5 | 3, 6 |
+| Entrenamiento | 5 | 4 |
+| Evaluación e hiperparámetros | 6 | 4–5 |
+| Generalización y fuga | 4 | 3–5 |
+| Interfaz | 4 | 6 |
+| Persistencia y documentación | 3 | 5–7 |
+| **Total posible** | **45** | |

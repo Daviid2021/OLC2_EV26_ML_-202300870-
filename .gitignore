@@ -1,0 +1,7 @@
+/.python/
+/python-portable.zip
+__pycache__/
+.venv/
+Proyecto1/datos/
+*.zip
+*.pyc
