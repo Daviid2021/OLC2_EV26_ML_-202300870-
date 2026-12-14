@@ -7,8 +7,10 @@ from integracion import integrar
 
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
-vista = st.sidebar.radio("Sección", ["Datos", "Exploración"])
-st.header("Datos · inspección de fuentes" if vista == "Datos" else "Exploración · fase 3")
+secciones = {"Datos": "Datos · inspección de fuentes", "Exploración": "Exploración · fase 3",
+             "Entrenamiento": "Entrenamiento · fase 4"}
+vista = st.sidebar.radio("Sección", list(secciones))
+st.header(secciones[vista])
 local = CARPETA_LOCAL.is_dir() and st.checkbox("Usar la carpeta local GhostPredict_Estudiantes")
 if local:
     st.caption(str(CARPETA_LOCAL))
@@ -45,6 +47,19 @@ def explorar(datos):
     base = procesar(datos)["estados"]
     tablas, textos = cargar(datos)
     return preparar_eda(base, tablas, textos)
+
+
+if vista == "Entrenamiento":
+    if st.session_state.get("paquete_integrado") != huella:
+        st.info("Primero pulsa Integrar y validar en Datos con este mismo paquete.")
+        st.stop()
+    from vista_entrenamiento import mostrar_entrenamiento
+
+    try:
+        mostrar_entrenamiento(datos, huella)
+    except (ValueError, KeyError, OSError, RuntimeError) as error:
+        st.error(f"No se pudo completar el entrenamiento. {error}")
+    st.stop()
 
 
 if vista == "Exploración":

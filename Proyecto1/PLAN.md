@@ -26,10 +26,11 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 **Verificación v1.0.** Se asignaron 1 071, 229 y 230 partidas sin intersecciones. Solo se exploraron los 87 562 estados de entrenamiento. Se compararon los cuatro fantasmas en cada uno de los cinco mapas. Una prueba con datos de ejemplo comprueba que modificar las etiquetas y posiciones reservadas para validación y prueba deja intacto el análisis de entrenamiento. Los hallazgos se documentan en README.md.
 
 ## 4. Entrenamiento y ajuste · días 7–9
-- [ ] Comparar los modelos con y sin selección dentro de los folds, y evaluar las variantes Manhattan y BFS con las mismas partidas.
-- [ ] En entrenamiento.py mantener particiones constantes para preprocesamiento básico válido, limpieza ampliada, selección y características nuevas con ajuste. Registrar los 12 resultados y el clasificador mayoritario.
-- [ ] Usar al menos tres folds por partida y tres configuraciones por modelo. Logística con C, ponderación y escalado. Árbol con max_depth, min_samples_leaf y max_leaf_nodes. Random Forest con n_estimators, max_depth y max_features.
-- [ ] Ajustar imputación, codificación, escalado, selección y eventual balanceo solo en entrenamiento de cada fold. Registrar parámetros, semillas, tiempos y resultados. Justificar selección y umbral en validación.
+- [x] 4.1 · Preprocesamiento. Reutilizar las particiones de la fase 3, construir tres folds por partida y ajustar imputación, codificación, escalado y selección dentro de cada fold.
+- [x] 4.2 · Experimentos. Comparar la referencia mayoritaria y los tres clasificadores, con limpieza básica y ampliada, con y sin selección y con dos variantes de geometría. Probar tres configuraciones de cada clasificador en cada variante de la etapa 4.
+- [x] 4.3 · Interfaz y documentación. Seleccionar clasificadores, consultar configuraciones, iniciar entrenamiento, mostrar progreso y descargar registros de validación.
+
+Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validación al recargar el candidato. El conjunto de prueba permanece reservado para la fase 5.
 
 ## 5. Evaluación y persistencia · días 10–12
 - [ ] Medir accuracy, precision, recall, F1 y ROC-AUC para clase positiva, matriz y distribución. Interpretar falsos positivos y negativos, errores por mapa o estrategia y limitaciones. Exportar CSV y PDF.

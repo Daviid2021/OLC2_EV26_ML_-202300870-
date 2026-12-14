@@ -114,3 +114,50 @@ En **Exploración → Distancias**, selecciona un mapa o la opción **Todos**. E
 | Poder activo, movimientos válidos y agregados registrados | Redundantes con el tiempo de poder, los vecinos o las distancias recalculadas. |
 
 El análisis ANOVA compara las medias de cada variable entre clases respecto a la variabilidad interna. Las categorías se expanden en indicadores. El orden obtenido es exploratorio y puede favorecer variables redundantes. La fase 4 deberá ajustar el selector dentro de cada fold y comparar con y sin selección sin reutilizar la clasificación global del EDA.
+
+## Fase 4 · Entrenamiento y ajuste
+
+En **Datos** pulsa **Integrar y validar**. En **Entrenamiento** selecciona los clasificadores, consulta sus configuraciones y pulsa **Iniciar entrenamiento**. Para repetir el experimento completo desde la raíz del repositorio con la carpeta de desarrollo local, ejecuta
+
+```powershell
+.\.python\python.exe Proyecto1/entrenamiento.py
+```
+
+Los resultados se guardan en `Proyecto1/datos/fase4/<sha256>/completa/`. Cada ejecución sustituye los archivos de su misma combinación de paquete y modelos. Las comparaciones parciales utilizan otras carpetas. Los resultados locales se excluyen de Git. Para obtener el mismo identificador de paquete que en la línea de comandos, elige la carpeta local en la interfaz.
+
+### 4.1 · Preparación de los experimentos
+
+Se reutiliza la separación de la fase 3 con semilla 2026. Se ordenan los estados por partida y turno. Las 1 071 partidas de entrenamiento se reparten en tres folds con StratifiedGroupKFold para mantener juntas las observaciones relacionadas y aproximar la proporción de clases. Las 229 partidas de validación se utilizan para comparar candidatos y elegir el umbral. Las 230 de prueba quedan reservadas.
+
+El pipeline aprende la mediana numérica y la moda categórica en la parte de ajuste de cada fold. Se codifican las categorías con OneHotEncoder porque las direcciones carecen de un orden numérico. Se estandarizan solo los valores numéricos de la regresión para que la escala no domine la regularización. Los árboles particionan según el orden de los valores y no requieren escalado.
+
+1. **Básica.** Se conservan los estados con posiciones verificables de la fase 2. Vidas, comida y píldoras se leen del registro original validado por dominio. Los datos imposibles o ausentes pasan al imputador.
+2. **Ampliada.** Se reemplazan esos tres campos por los valores reconstruidos con eventos hasta t. Las filas, variables y configuraciones permanecen iguales.
+3. **Selección.** Tras transformar las columnas se conserva el 75 % con mayor F de ANOVA. Este porcentaje fijo permite medir una reducción moderada sin elegirlo sobre prueba. El selector se ajusta en cada fold. No se importa el orden calculado en la exploración.
+4. **Ingeniería y ajuste.** Se añaden las distancias y características derivadas del mapa. Se repite la comparación con Manhattan y BFS usando los mismos folds, la misma selección y las mismas tres configuraciones por modelo.
+
+### 4.2 · Configuraciones y selección
+
+Las siguientes ternas se prueban como configuraciones completas. Las etapas 1 a 3 mantienen la primera de cada fila para aislar los cambios de preparación.
+
+| Modelo | Parámetros en orden | A | B | C |
+|---|---|---|---|---|
+| Logística | C, ponderación | 1, ninguna | 0,1, balanced | 10, balanced |
+| Árbol | max_depth, min_samples_leaf, max_leaf_nodes | 8, 20, 128 | 12, 10, 512 | 16, 5, 1024 |
+| Random Forest | n_estimators, max_depth, max_features | 40, 10, sqrt | 60, 14, log2 | 80, 18, 0.4 |
+
+C regula la penalización inversamente y la ponderación aumenta la contribución de la clase menos frecuente. La profundidad y el tamaño y número de hojas limitan la complejidad del árbol. En el bosque se varían la cantidad de árboles y el subconjunto de columnas por división para explorar el equilibrio entre diversidad, capacidad y tiempo de CPU.
+
+GridSearchCV elige por ROC-AUC media de los tres folds para comparar la ordenación del riesgo sin establecer todavía un umbral. Reajusta el pipeline elegido con el entrenamiento completo. En validación se maximiza F1 para equilibrar precisión y cobertura de las pérdidas de vida. En empates de umbral se prefiere el más cercano a 0,5. Entre candidatos empatados en F1 se prefiere el mayor ROC-AUC. También se registra F1 a 0,5 para comparar a umbral constante.
+
+### 4.3 · Evidencia de validación del paquete v1
+
+| Modelo · F1 de validación | Básica | Ampliada | Selección | Manhattan | BFS |
+|---|---:|---:|---:|---:|---:|
+| Regresión logística | 0,6437 | 0,6446 | 0,6407 | 0,6865 | 0,7008 |
+| Árbol de decisión | 0,6914 | 0,6904 | 0,6920 | 0,6990 | 0,7075 |
+| Random Forest | 0,6980 | 0,6962 | 0,6963 | 0,7113 | 0,7152 |
+
+La referencia mayoritaria siempre predijo clase 0 y obtuvo F1 positivo de 0 y ROC-AUC de 0,5. La selección por sí sola tuvo efectos pequeños y mixtos. BFS superó a Manhattan en los tres modelos. El mejor candidato fue Random Forest con BFS, 60 árboles, profundidad 14 y max_features log2. En validación alcanzó ROC-AUC 0,8807 y F1 0,7152 con umbral 0,411582, frente a F1 0,6927 con 0,5. La elección del umbral y del candidato sobre estas mismas partidas puede favorecer la estimación. La medición independiente corresponde a la fase 5.
+
+En la interfaz puedes descargar `validacion.csv` con métricas, tiempos y umbrales, `configuraciones.csv` con los resultados de cada fold, `seleccion.csv` con las columnas elegidas al reajustar y `folds.csv` con la asignación de partidas. El archivo local `candidato.joblib` guarda el pipeline, el orden de columnas, los planos, los parámetros y el umbral para comprobar la reproducción antes de la evaluación final.
