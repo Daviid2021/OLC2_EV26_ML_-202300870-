@@ -1,6 +1,6 @@
 # GhostPredict | Plan de implementación y verificación
 
-Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una prueba con datos de ejemplo solo valida código. El cumplimiento se verifica con el paquete oficial y la rúbrica. Falta cotejar la sección B de la página 7 y las instrucciones administrativas de las páginas 1 a 3.
+Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una prueba con datos de ejemplo solo valida código. El cumplimiento se verifica con el paquete oficial y la rúbrica. Se revisaron las páginas 4 a 14. Queda cotejar cualquier instrucción adicional de las páginas 1 a 3.
 
 ## 1. Preparación y carga · días 1–3
 - [x] Crear Proyecto1, control de versiones local y dependencias directas fijadas.
@@ -15,7 +15,9 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 
 ## 3. Exploración, particiones y características · días 4–6
 - [ ] Fijar semilla y separar partidas completas 70/15/15. Registrar cantidades reales e intersecciones vacías. Reservar prueba interna hasta el cierre del modelo.
-- [ ] En Exploración documentar calidad, estadísticas, distribución de clases y variables, correlaciones, comparaciones e interpretación sobre entrenamiento. Revisar mínimos de sección B.
+- [ ] En Exploración calcular vistas dinámicas sobre entrenamiento. Mostrar dimensiones, tipos, faltantes y duplicados por fuente, distribución del objetivo por mapa y estrategia de movimiento, histogramas y descriptivos numéricos, matriz de correlaciones, categorías y comparaciones por clase. Interpretar patrones, redundancias y sesgos.
+- [ ] Registrar qué variables se conservan, transforman o descartan y por qué. Excluir semillas e identificadores. Comparar con y sin selección usando estadísticas, criterio del dominio y una técnica cuantitativa. Exigir entradas reproducibles desde la interfaz sin conocer acciones futuras.
+- [ ] Documentar el tratamiento de recursos ausentes y grupos de fantasmas vacíos. Verificar coordenadas desde (0,0) arriba a la izquierda, x columna, y fila, movimiento ortogonal sin túneles, # pared y punto transitable.
 - [ ] Justificar lista de variables disponibles en t. Excluir identificadores como predictores, resultados finales, eventos futuros y derivados de la etiqueta. Comparar selección cuantitativa dentro de cada fold.
 - [ ] En distancias.py comparar experimentalmente Manhattan y BFS sobre celdas transitables. Crear y justificar al menos tres características nuevas y reutilizar el cálculo en inferencia.
 
