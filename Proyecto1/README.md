@@ -161,3 +161,28 @@ GridSearchCV elige por ROC-AUC media de los tres folds para comparar la ordenaci
 La referencia mayoritaria siempre predijo clase 0 y obtuvo F1 positivo de 0 y ROC-AUC de 0,5. La selección por sí sola tuvo efectos pequeños y mixtos. BFS superó a Manhattan en los tres modelos. El mejor candidato fue Random Forest con BFS, 60 árboles, profundidad 14 y max_features log2. En validación alcanzó ROC-AUC 0,8807 y F1 0,7152 con umbral 0,411582, frente a F1 0,6927 con 0,5. La elección del umbral y del candidato sobre estas mismas partidas puede favorecer la estimación. La medición independiente corresponde a la fase 5.
 
 En la interfaz puedes descargar `validacion.csv` con métricas, tiempos y umbrales, `configuraciones.csv` con los resultados de cada fold, `seleccion.csv` con las columnas elegidas al reajustar y `folds.csv` con la asignación de partidas. El archivo local `candidato.joblib` guarda el pipeline, el orden de columnas, los planos, los parámetros y el umbral para comprobar la reproducción antes de la evaluación final.
+
+### 4.4 · Entregables de entrenamiento
+
+La [carpeta de entrenamiento](entregables/entrenamiento/) reúne el candidato con su preprocesamiento, los cuatro registros CSV, el [informe de validación](entregables/entrenamiento/validacion.pdf) y el [manifiesto de verificación](entregables/entrenamiento/verificacion.json). No incluye filas de los estados ni archivos originales del auxiliar. El registro de folds contiene únicamente identificadores de partida de entrenamiento y su grupo de validación cruzada.
+
+**Comprobación sin reentrenar.** Instala las dependencias de requirements.txt y coloca los ocho archivos originales sin modificar en la carpeta GhostPredict_Estudiantes junto a la raíz del repositorio. Desde la raíz y con el entorno activado ejecuta
+
+```powershell
+python Proyecto1/verificar_entrenamiento.py --entrega
+```
+
+La comprobación verifica las huellas SHA-256 y reconstruye las particiones. Comprueba las configuraciones, los folds, las columnas seleccionadas y el orden de las entradas. Carga el candidato y reproduce las métricas sobre las 229 partidas de validación. Carga archivos Joblib únicamente de una fuente de confianza. Las huellas detectan cambios respecto del manifiesto, sin autenticar su procedencia.
+
+**Repetición completa desde la entrega.** Añade `--repetir` al comando anterior. Los modelos se vuelven a entrenar en memoria. Se contrastan los cuatro registros sin sobrescribir la entrega. Los tiempos pueden variar. Se acepta una diferencia absoluta máxima de 0,000001 en las ROC-AUC de validación cruzada por las pequeñas diferencias de cálculo en paralelo. Para el resto de valores flotantes se usan tolerancias absoluta y relativa de 1e-10. Los grupos, decisiones de selección, parámetros y conteos deben coincidir.
+
+**Regeneración desde cero.** En el equipo de desarrollo utiliza estos comandos desde la raíz. El último reemplaza la copia de entrega con la ejecución local verificada. Para conservar una entrega previa, guárdala aparte antes de regenerar.
+
+```powershell
+.\.python\python.exe Proyecto1/entrenamiento.py
+.\.python\python.exe Proyecto1/verificar_entrenamiento.py --repetir
+.\.python\python.exe Proyecto1/entrega_entrenamiento.py
+.\.python\python.exe Proyecto1/verificar_entrenamiento.py --entrega
+```
+
+La semilla, las versiones de las bibliotecas, la huella del paquete y las diferencias máximas observadas se guardan en el manifiesto. El candidato y el informe corresponden a validación. La prueba interna y la evaluación privada quedan fuera de estos comandos.

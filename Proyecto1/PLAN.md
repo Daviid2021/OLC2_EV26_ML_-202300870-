@@ -29,6 +29,7 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 - [x] 4.1 · Preprocesamiento. Reutilizar las particiones de la fase 3, construir tres folds por partida y ajustar imputación, codificación, escalado y selección dentro de cada fold.
 - [x] 4.2 · Experimentos. Comparar la referencia mayoritaria y los tres clasificadores, con limpieza básica y ampliada, con y sin selección y con dos variantes de geometría. Probar tres configuraciones de cada clasificador en cada variante de la etapa 4.
 - [x] 4.3 · Interfaz y documentación. Seleccionar clasificadores, consultar configuraciones, iniciar entrenamiento, mostrar progreso y descargar registros de validación.
+- [x] 4.4 · Preparar el candidato con sus transformaciones, los CSV de entrenamiento, el PDF de validación y el manifiesto de reproducción. Contrastar el modelo guardado y repetir el experimento sin evaluar la prueba interna.
 
 Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validación al recargar el candidato. El conjunto de prueba permanece reservado para la fase 5.
 

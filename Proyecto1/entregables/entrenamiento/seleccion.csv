@@ -1,0 +1,436 @@
+﻿variable,incluida,F,etapa,modelo
+num__pacman_x,True,65.47336536896061,3 Selección,Regresión logística
+num__pacman_y,True,97.94863257718265,3 Selección,Regresión logística
+num__blinky_ghost_x,True,5257.141651645589,3 Selección,Regresión logística
+num__blinky_ghost_y,True,5009.881094161197,3 Selección,Regresión logística
+num__pinky_ghost_x,True,6807.0777344391545,3 Selección,Regresión logística
+num__pinky_ghost_y,True,2873.36484048552,3 Selección,Regresión logística
+num__inky_ghost_x,True,219.52414174473654,3 Selección,Regresión logística
+num__inky_ghost_y,True,16344.601528682912,3 Selección,Regresión logística
+num__clyde_ghost_x,True,5377.08532488133,3 Selección,Regresión logística
+num__clyde_ghost_y,True,1884.1693631539497,3 Selección,Regresión logística
+num__vidas,True,519.7707771509288,3 Selección,Regresión logística
+num__puntuacion,False,0.003263976018430653,3 Selección,Regresión logística
+num__comida_restante,True,358.1160068990573,3 Selección,Regresión logística
+num__pildoras_restantes,False,34.89227669971072,3 Selección,Regresión logística
+num__tiempo_poder,True,4143.14350740325,3 Selección,Regresión logística
+cat__direccion_E,True,238.87104342035457,3 Selección,Regresión logística
+cat__direccion_N,True,98.82760068916397,3 Selección,Regresión logística
+cat__direccion_O,True,108.89425675889062,3 Selección,Regresión logística
+cat__direccion_S,False,2.550551490137043,3 Selección,Regresión logística
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,3 Selección,Regresión logística
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,3 Selección,Regresión logística
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,3 Selección,Regresión logística
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,3 Selección,Regresión logística
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,3 Selección,Regresión logística
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,3 Selección,Regresión logística
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,3 Selección,Regresión logística
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,3 Selección,Regresión logística
+cat__inky_direccion_fantasma_E,False,12.458672124224826,3 Selección,Regresión logística
+cat__inky_direccion_fantasma_N,True,115.71481917815714,3 Selección,Regresión logística
+cat__inky_direccion_fantasma_O,False,0.268501934696678,3 Selección,Regresión logística
+cat__inky_direccion_fantasma_S,True,404.5409172549414,3 Selección,Regresión logística
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,3 Selección,Regresión logística
+cat__clyde_direccion_fantasma_N,True,58.42014017156514,3 Selección,Regresión logística
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,3 Selección,Regresión logística
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,3 Selección,Regresión logística
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Regresión logística
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Regresión logística
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Regresión logística
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Regresión logística
+cat__inky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Regresión logística
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Regresión logística
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,3 Selección,Regresión logística
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Regresión logística
+num__pacman_x,True,65.47336536898818,3 Selección,Árbol de decisión
+num__pacman_y,True,97.94863257714984,3 Selección,Árbol de decisión
+num__blinky_ghost_x,True,5257.141651646964,3 Selección,Árbol de decisión
+num__blinky_ghost_y,True,5009.881094159238,3 Selección,Árbol de decisión
+num__pinky_ghost_x,True,6807.077734441242,3 Selección,Árbol de decisión
+num__pinky_ghost_y,True,2873.3648404837536,3 Selección,Árbol de decisión
+num__inky_ghost_x,True,219.52414174459207,3 Selección,Árbol de decisión
+num__inky_ghost_y,True,16344.601528685449,3 Selección,Árbol de decisión
+num__clyde_ghost_x,True,5377.085324882476,3 Selección,Árbol de decisión
+num__clyde_ghost_y,True,1884.169363154322,3 Selección,Árbol de decisión
+num__vidas,True,519.7707771510704,3 Selección,Árbol de decisión
+num__puntuacion,False,0.003263976018370095,3 Selección,Árbol de decisión
+num__comida_restante,True,358.11600689899274,3 Selección,Árbol de decisión
+num__pildoras_restantes,False,34.89227669973444,3 Selección,Árbol de decisión
+num__tiempo_poder,True,4143.143507405288,3 Selección,Árbol de decisión
+cat__direccion_E,True,238.87104342035457,3 Selección,Árbol de decisión
+cat__direccion_N,True,98.82760068916397,3 Selección,Árbol de decisión
+cat__direccion_O,True,108.89425675889062,3 Selección,Árbol de decisión
+cat__direccion_S,False,2.550551490137043,3 Selección,Árbol de decisión
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,3 Selección,Árbol de decisión
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,3 Selección,Árbol de decisión
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,3 Selección,Árbol de decisión
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,3 Selección,Árbol de decisión
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,3 Selección,Árbol de decisión
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,3 Selección,Árbol de decisión
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,3 Selección,Árbol de decisión
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,3 Selección,Árbol de decisión
+cat__inky_direccion_fantasma_E,False,12.458672124224826,3 Selección,Árbol de decisión
+cat__inky_direccion_fantasma_N,True,115.71481917815714,3 Selección,Árbol de decisión
+cat__inky_direccion_fantasma_O,False,0.268501934696678,3 Selección,Árbol de decisión
+cat__inky_direccion_fantasma_S,True,404.5409172549414,3 Selección,Árbol de decisión
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,3 Selección,Árbol de decisión
+cat__clyde_direccion_fantasma_N,True,58.42014017156514,3 Selección,Árbol de decisión
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,3 Selección,Árbol de decisión
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,3 Selección,Árbol de decisión
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Árbol de decisión
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Árbol de decisión
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Árbol de decisión
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Árbol de decisión
+cat__inky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Árbol de decisión
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Árbol de decisión
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,3 Selección,Árbol de decisión
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Árbol de decisión
+num__pacman_x,True,65.47336536898818,3 Selección,Random Forest
+num__pacman_y,True,97.94863257714984,3 Selección,Random Forest
+num__blinky_ghost_x,True,5257.141651646964,3 Selección,Random Forest
+num__blinky_ghost_y,True,5009.881094159238,3 Selección,Random Forest
+num__pinky_ghost_x,True,6807.077734441242,3 Selección,Random Forest
+num__pinky_ghost_y,True,2873.3648404837536,3 Selección,Random Forest
+num__inky_ghost_x,True,219.52414174459207,3 Selección,Random Forest
+num__inky_ghost_y,True,16344.601528685449,3 Selección,Random Forest
+num__clyde_ghost_x,True,5377.085324882476,3 Selección,Random Forest
+num__clyde_ghost_y,True,1884.169363154322,3 Selección,Random Forest
+num__vidas,True,519.7707771510704,3 Selección,Random Forest
+num__puntuacion,False,0.003263976018370095,3 Selección,Random Forest
+num__comida_restante,True,358.11600689899274,3 Selección,Random Forest
+num__pildoras_restantes,False,34.89227669973444,3 Selección,Random Forest
+num__tiempo_poder,True,4143.143507405288,3 Selección,Random Forest
+cat__direccion_E,True,238.87104342035457,3 Selección,Random Forest
+cat__direccion_N,True,98.82760068916397,3 Selección,Random Forest
+cat__direccion_O,True,108.89425675889062,3 Selección,Random Forest
+cat__direccion_S,False,2.550551490137043,3 Selección,Random Forest
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,3 Selección,Random Forest
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,3 Selección,Random Forest
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,3 Selección,Random Forest
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,3 Selección,Random Forest
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,3 Selección,Random Forest
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,3 Selección,Random Forest
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,3 Selección,Random Forest
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,3 Selección,Random Forest
+cat__inky_direccion_fantasma_E,False,12.458672124224826,3 Selección,Random Forest
+cat__inky_direccion_fantasma_N,True,115.71481917815714,3 Selección,Random Forest
+cat__inky_direccion_fantasma_O,False,0.268501934696678,3 Selección,Random Forest
+cat__inky_direccion_fantasma_S,True,404.5409172549414,3 Selección,Random Forest
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,3 Selección,Random Forest
+cat__clyde_direccion_fantasma_N,True,58.42014017156514,3 Selección,Random Forest
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,3 Selección,Random Forest
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,3 Selección,Random Forest
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Random Forest
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Random Forest
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Random Forest
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Random Forest
+cat__inky_estado_fantasma_normal,True,4210.682106284138,3 Selección,Random Forest
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Random Forest
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,3 Selección,Random Forest
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,3 Selección,Random Forest
+num__pacman_x,True,65.47336536896061,4 Manhattan,Regresión logística
+num__pacman_y,True,97.94863257718265,4 Manhattan,Regresión logística
+num__blinky_ghost_x,True,5257.141651645589,4 Manhattan,Regresión logística
+num__blinky_ghost_y,True,5009.881094161197,4 Manhattan,Regresión logística
+num__pinky_ghost_x,True,6807.0777344391545,4 Manhattan,Regresión logística
+num__pinky_ghost_y,True,2873.36484048552,4 Manhattan,Regresión logística
+num__inky_ghost_x,True,219.52414174473654,4 Manhattan,Regresión logística
+num__inky_ghost_y,True,16344.601528682912,4 Manhattan,Regresión logística
+num__clyde_ghost_x,True,5377.08532488133,4 Manhattan,Regresión logística
+num__clyde_ghost_y,True,1884.1693631539497,4 Manhattan,Regresión logística
+num__vidas,True,519.7707771509288,4 Manhattan,Regresión logística
+num__puntuacion,False,0.003263976018430653,4 Manhattan,Regresión logística
+num__comida_restante,True,358.1160068990573,4 Manhattan,Regresión logística
+num__pildoras_restantes,False,34.89227669971072,4 Manhattan,Regresión logística
+num__tiempo_poder,True,4143.14350740325,4 Manhattan,Regresión logística
+num__dist_blinky,True,7512.896218070157,4 Manhattan,Regresión logística
+num__dist_pinky,True,4147.53899476635,4 Manhattan,Regresión logística
+num__dist_inky,True,18661.534719303752,4 Manhattan,Regresión logística
+num__dist_clyde,True,10106.74425937053,4 Manhattan,Regresión logística
+num__dist_min_amenaza,True,4218.875730063619,4 Manhattan,Regresión logística
+num__dist_min_vulnerable,True,3824.8040610769895,4 Manhattan,Regresión logística
+num__amenazas_a_4,True,23260.154185535474,4 Manhattan,Regresión logística
+num__salidas,False,22.83898206291945,4 Manhattan,Regresión logística
+cat__direccion_E,True,238.87104342035457,4 Manhattan,Regresión logística
+cat__direccion_N,True,98.82760068916397,4 Manhattan,Regresión logística
+cat__direccion_O,True,108.89425675889062,4 Manhattan,Regresión logística
+cat__direccion_S,False,2.550551490137043,4 Manhattan,Regresión logística
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,4 Manhattan,Regresión logística
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,4 Manhattan,Regresión logística
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,4 Manhattan,Regresión logística
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,4 Manhattan,Regresión logística
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,4 Manhattan,Regresión logística
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,4 Manhattan,Regresión logística
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,4 Manhattan,Regresión logística
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,4 Manhattan,Regresión logística
+cat__inky_direccion_fantasma_E,False,12.458672124224826,4 Manhattan,Regresión logística
+cat__inky_direccion_fantasma_N,True,115.71481917815714,4 Manhattan,Regresión logística
+cat__inky_direccion_fantasma_O,False,0.268501934696678,4 Manhattan,Regresión logística
+cat__inky_direccion_fantasma_S,True,404.5409172549414,4 Manhattan,Regresión logística
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,4 Manhattan,Regresión logística
+cat__clyde_direccion_fantasma_N,False,58.42014017156514,4 Manhattan,Regresión logística
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,4 Manhattan,Regresión logística
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,4 Manhattan,Regresión logística
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Regresión logística
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Regresión logística
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Regresión logística
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Regresión logística
+cat__inky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Regresión logística
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Regresión logística
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Regresión logística
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Regresión logística
+num__pacman_x,True,65.47336536898818,4 Manhattan,Árbol de decisión
+num__pacman_y,True,97.94863257714984,4 Manhattan,Árbol de decisión
+num__blinky_ghost_x,True,5257.141651646964,4 Manhattan,Árbol de decisión
+num__blinky_ghost_y,True,5009.881094159238,4 Manhattan,Árbol de decisión
+num__pinky_ghost_x,True,6807.077734441242,4 Manhattan,Árbol de decisión
+num__pinky_ghost_y,True,2873.3648404837536,4 Manhattan,Árbol de decisión
+num__inky_ghost_x,True,219.52414174459207,4 Manhattan,Árbol de decisión
+num__inky_ghost_y,True,16344.601528685449,4 Manhattan,Árbol de decisión
+num__clyde_ghost_x,True,5377.085324882476,4 Manhattan,Árbol de decisión
+num__clyde_ghost_y,True,1884.169363154322,4 Manhattan,Árbol de decisión
+num__vidas,True,519.7707771510704,4 Manhattan,Árbol de decisión
+num__puntuacion,False,0.003263976018370095,4 Manhattan,Árbol de decisión
+num__comida_restante,True,358.11600689899274,4 Manhattan,Árbol de decisión
+num__pildoras_restantes,False,34.89227669973444,4 Manhattan,Árbol de decisión
+num__tiempo_poder,True,4143.143507405288,4 Manhattan,Árbol de decisión
+num__dist_blinky,True,7512.896218071291,4 Manhattan,Árbol de decisión
+num__dist_pinky,True,4147.538994765525,4 Manhattan,Árbol de decisión
+num__dist_inky,True,18661.534719310082,4 Manhattan,Árbol de decisión
+num__dist_clyde,True,10106.744259372272,4 Manhattan,Árbol de decisión
+num__dist_min_amenaza,True,4218.875730063278,4 Manhattan,Árbol de decisión
+num__dist_min_vulnerable,True,3824.8040610789126,4 Manhattan,Árbol de decisión
+num__amenazas_a_4,True,23260.154185547577,4 Manhattan,Árbol de decisión
+num__salidas,False,22.838982062857824,4 Manhattan,Árbol de decisión
+cat__direccion_E,True,238.87104342035457,4 Manhattan,Árbol de decisión
+cat__direccion_N,True,98.82760068916397,4 Manhattan,Árbol de decisión
+cat__direccion_O,True,108.89425675889062,4 Manhattan,Árbol de decisión
+cat__direccion_S,False,2.550551490137043,4 Manhattan,Árbol de decisión
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,4 Manhattan,Árbol de decisión
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,4 Manhattan,Árbol de decisión
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,4 Manhattan,Árbol de decisión
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,4 Manhattan,Árbol de decisión
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,4 Manhattan,Árbol de decisión
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,4 Manhattan,Árbol de decisión
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,4 Manhattan,Árbol de decisión
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,4 Manhattan,Árbol de decisión
+cat__inky_direccion_fantasma_E,False,12.458672124224826,4 Manhattan,Árbol de decisión
+cat__inky_direccion_fantasma_N,True,115.71481917815714,4 Manhattan,Árbol de decisión
+cat__inky_direccion_fantasma_O,False,0.268501934696678,4 Manhattan,Árbol de decisión
+cat__inky_direccion_fantasma_S,True,404.5409172549414,4 Manhattan,Árbol de decisión
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,4 Manhattan,Árbol de decisión
+cat__clyde_direccion_fantasma_N,False,58.42014017156514,4 Manhattan,Árbol de decisión
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,4 Manhattan,Árbol de decisión
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,4 Manhattan,Árbol de decisión
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Árbol de decisión
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Árbol de decisión
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Árbol de decisión
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Árbol de decisión
+cat__inky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Árbol de decisión
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Árbol de decisión
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Árbol de decisión
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Árbol de decisión
+num__pacman_x,True,65.47336536898818,4 Manhattan,Random Forest
+num__pacman_y,True,97.94863257714984,4 Manhattan,Random Forest
+num__blinky_ghost_x,True,5257.141651646964,4 Manhattan,Random Forest
+num__blinky_ghost_y,True,5009.881094159238,4 Manhattan,Random Forest
+num__pinky_ghost_x,True,6807.077734441242,4 Manhattan,Random Forest
+num__pinky_ghost_y,True,2873.3648404837536,4 Manhattan,Random Forest
+num__inky_ghost_x,True,219.52414174459207,4 Manhattan,Random Forest
+num__inky_ghost_y,True,16344.601528685449,4 Manhattan,Random Forest
+num__clyde_ghost_x,True,5377.085324882476,4 Manhattan,Random Forest
+num__clyde_ghost_y,True,1884.169363154322,4 Manhattan,Random Forest
+num__vidas,True,519.7707771510704,4 Manhattan,Random Forest
+num__puntuacion,False,0.003263976018370095,4 Manhattan,Random Forest
+num__comida_restante,True,358.11600689899274,4 Manhattan,Random Forest
+num__pildoras_restantes,False,34.89227669973444,4 Manhattan,Random Forest
+num__tiempo_poder,True,4143.143507405288,4 Manhattan,Random Forest
+num__dist_blinky,True,7512.896218071291,4 Manhattan,Random Forest
+num__dist_pinky,True,4147.538994765525,4 Manhattan,Random Forest
+num__dist_inky,True,18661.534719310082,4 Manhattan,Random Forest
+num__dist_clyde,True,10106.744259372272,4 Manhattan,Random Forest
+num__dist_min_amenaza,True,4218.875730063278,4 Manhattan,Random Forest
+num__dist_min_vulnerable,True,3824.8040610789126,4 Manhattan,Random Forest
+num__amenazas_a_4,True,23260.154185547577,4 Manhattan,Random Forest
+num__salidas,False,22.838982062857824,4 Manhattan,Random Forest
+cat__direccion_E,True,238.87104342035457,4 Manhattan,Random Forest
+cat__direccion_N,True,98.82760068916397,4 Manhattan,Random Forest
+cat__direccion_O,True,108.89425675889062,4 Manhattan,Random Forest
+cat__direccion_S,False,2.550551490137043,4 Manhattan,Random Forest
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,4 Manhattan,Random Forest
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,4 Manhattan,Random Forest
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,4 Manhattan,Random Forest
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,4 Manhattan,Random Forest
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,4 Manhattan,Random Forest
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,4 Manhattan,Random Forest
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,4 Manhattan,Random Forest
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,4 Manhattan,Random Forest
+cat__inky_direccion_fantasma_E,False,12.458672124224826,4 Manhattan,Random Forest
+cat__inky_direccion_fantasma_N,True,115.71481917815714,4 Manhattan,Random Forest
+cat__inky_direccion_fantasma_O,False,0.268501934696678,4 Manhattan,Random Forest
+cat__inky_direccion_fantasma_S,True,404.5409172549414,4 Manhattan,Random Forest
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,4 Manhattan,Random Forest
+cat__clyde_direccion_fantasma_N,False,58.42014017156514,4 Manhattan,Random Forest
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,4 Manhattan,Random Forest
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,4 Manhattan,Random Forest
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Random Forest
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Random Forest
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Random Forest
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Random Forest
+cat__inky_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Random Forest
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Random Forest
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,4 Manhattan,Random Forest
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,4 Manhattan,Random Forest
+num__pacman_x,True,65.47336536896061,4 BFS,Regresión logística
+num__pacman_y,True,97.94863257718265,4 BFS,Regresión logística
+num__blinky_ghost_x,True,5257.141651645589,4 BFS,Regresión logística
+num__blinky_ghost_y,True,5009.881094161197,4 BFS,Regresión logística
+num__pinky_ghost_x,True,6807.0777344391545,4 BFS,Regresión logística
+num__pinky_ghost_y,True,2873.36484048552,4 BFS,Regresión logística
+num__inky_ghost_x,True,219.52414174473654,4 BFS,Regresión logística
+num__inky_ghost_y,True,16344.601528682912,4 BFS,Regresión logística
+num__clyde_ghost_x,True,5377.08532488133,4 BFS,Regresión logística
+num__clyde_ghost_y,True,1884.1693631539497,4 BFS,Regresión logística
+num__vidas,True,519.7707771509288,4 BFS,Regresión logística
+num__puntuacion,False,0.003263976018430653,4 BFS,Regresión logística
+num__comida_restante,True,358.1160068990573,4 BFS,Regresión logística
+num__pildoras_restantes,False,34.89227669971072,4 BFS,Regresión logística
+num__tiempo_poder,True,4143.14350740325,4 BFS,Regresión logística
+num__dist_blinky,True,8723.540669535054,4 BFS,Regresión logística
+num__dist_pinky,True,3970.6284278641087,4 BFS,Regresión logística
+num__dist_inky,True,20345.399780500116,4 BFS,Regresión logística
+num__dist_clyde,True,10393.813221800048,4 BFS,Regresión logística
+num__dist_min_amenaza,True,6928.486180821063,4 BFS,Regresión logística
+num__dist_min_vulnerable,True,3774.0414386731773,4 BFS,Regresión logística
+num__amenazas_a_4,True,22438.550200437374,4 BFS,Regresión logística
+num__salidas,False,22.83898206291945,4 BFS,Regresión logística
+cat__direccion_E,True,238.87104342035457,4 BFS,Regresión logística
+cat__direccion_N,True,98.82760068916397,4 BFS,Regresión logística
+cat__direccion_O,True,108.89425675889062,4 BFS,Regresión logística
+cat__direccion_S,False,2.550551490137043,4 BFS,Regresión logística
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,4 BFS,Regresión logística
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,4 BFS,Regresión logística
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,4 BFS,Regresión logística
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,4 BFS,Regresión logística
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,4 BFS,Regresión logística
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,4 BFS,Regresión logística
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,4 BFS,Regresión logística
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,4 BFS,Regresión logística
+cat__inky_direccion_fantasma_E,False,12.458672124224826,4 BFS,Regresión logística
+cat__inky_direccion_fantasma_N,True,115.71481917815714,4 BFS,Regresión logística
+cat__inky_direccion_fantasma_O,False,0.268501934696678,4 BFS,Regresión logística
+cat__inky_direccion_fantasma_S,True,404.5409172549414,4 BFS,Regresión logística
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,4 BFS,Regresión logística
+cat__clyde_direccion_fantasma_N,False,58.42014017156514,4 BFS,Regresión logística
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,4 BFS,Regresión logística
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,4 BFS,Regresión logística
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Regresión logística
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Regresión logística
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Regresión logística
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Regresión logística
+cat__inky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Regresión logística
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Regresión logística
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,4 BFS,Regresión logística
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Regresión logística
+num__pacman_x,True,65.47336536898818,4 BFS,Árbol de decisión
+num__pacman_y,True,97.94863257714984,4 BFS,Árbol de decisión
+num__blinky_ghost_x,True,5257.141651646964,4 BFS,Árbol de decisión
+num__blinky_ghost_y,True,5009.881094159238,4 BFS,Árbol de decisión
+num__pinky_ghost_x,True,6807.077734441242,4 BFS,Árbol de decisión
+num__pinky_ghost_y,True,2873.3648404837536,4 BFS,Árbol de decisión
+num__inky_ghost_x,True,219.52414174459207,4 BFS,Árbol de decisión
+num__inky_ghost_y,True,16344.601528685449,4 BFS,Árbol de decisión
+num__clyde_ghost_x,True,5377.085324882476,4 BFS,Árbol de decisión
+num__clyde_ghost_y,True,1884.169363154322,4 BFS,Árbol de decisión
+num__vidas,True,519.7707771510704,4 BFS,Árbol de decisión
+num__puntuacion,False,0.003263976018370095,4 BFS,Árbol de decisión
+num__comida_restante,True,358.11600689899274,4 BFS,Árbol de decisión
+num__pildoras_restantes,False,34.89227669973444,4 BFS,Árbol de decisión
+num__tiempo_poder,True,4143.143507405288,4 BFS,Árbol de decisión
+num__dist_blinky,True,8723.540669535158,4 BFS,Árbol de decisión
+num__dist_pinky,True,3970.628427864948,4 BFS,Árbol de decisión
+num__dist_inky,True,20345.399780501277,4 BFS,Árbol de decisión
+num__dist_clyde,True,10393.813221798771,4 BFS,Árbol de decisión
+num__dist_min_amenaza,True,6928.486180822684,4 BFS,Árbol de decisión
+num__dist_min_vulnerable,True,3774.041438674321,4 BFS,Árbol de decisión
+num__amenazas_a_4,True,22438.550200435606,4 BFS,Árbol de decisión
+num__salidas,False,22.838982062857824,4 BFS,Árbol de decisión
+cat__direccion_E,True,238.87104342035457,4 BFS,Árbol de decisión
+cat__direccion_N,True,98.82760068916397,4 BFS,Árbol de decisión
+cat__direccion_O,True,108.89425675889062,4 BFS,Árbol de decisión
+cat__direccion_S,False,2.550551490137043,4 BFS,Árbol de decisión
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,4 BFS,Árbol de decisión
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,4 BFS,Árbol de decisión
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,4 BFS,Árbol de decisión
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,4 BFS,Árbol de decisión
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,4 BFS,Árbol de decisión
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,4 BFS,Árbol de decisión
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,4 BFS,Árbol de decisión
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,4 BFS,Árbol de decisión
+cat__inky_direccion_fantasma_E,False,12.458672124224826,4 BFS,Árbol de decisión
+cat__inky_direccion_fantasma_N,True,115.71481917815714,4 BFS,Árbol de decisión
+cat__inky_direccion_fantasma_O,False,0.268501934696678,4 BFS,Árbol de decisión
+cat__inky_direccion_fantasma_S,True,404.5409172549414,4 BFS,Árbol de decisión
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,4 BFS,Árbol de decisión
+cat__clyde_direccion_fantasma_N,False,58.42014017156514,4 BFS,Árbol de decisión
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,4 BFS,Árbol de decisión
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,4 BFS,Árbol de decisión
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Árbol de decisión
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Árbol de decisión
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Árbol de decisión
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Árbol de decisión
+cat__inky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Árbol de decisión
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Árbol de decisión
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,4 BFS,Árbol de decisión
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Árbol de decisión
+num__pacman_x,True,65.47336536898818,4 BFS,Random Forest
+num__pacman_y,True,97.94863257714984,4 BFS,Random Forest
+num__blinky_ghost_x,True,5257.141651646964,4 BFS,Random Forest
+num__blinky_ghost_y,True,5009.881094159238,4 BFS,Random Forest
+num__pinky_ghost_x,True,6807.077734441242,4 BFS,Random Forest
+num__pinky_ghost_y,True,2873.3648404837536,4 BFS,Random Forest
+num__inky_ghost_x,True,219.52414174459207,4 BFS,Random Forest
+num__inky_ghost_y,True,16344.601528685449,4 BFS,Random Forest
+num__clyde_ghost_x,True,5377.085324882476,4 BFS,Random Forest
+num__clyde_ghost_y,True,1884.169363154322,4 BFS,Random Forest
+num__vidas,True,519.7707771510704,4 BFS,Random Forest
+num__puntuacion,False,0.003263976018370095,4 BFS,Random Forest
+num__comida_restante,True,358.11600689899274,4 BFS,Random Forest
+num__pildoras_restantes,False,34.89227669973444,4 BFS,Random Forest
+num__tiempo_poder,True,4143.143507405288,4 BFS,Random Forest
+num__dist_blinky,True,8723.540669535158,4 BFS,Random Forest
+num__dist_pinky,True,3970.628427864948,4 BFS,Random Forest
+num__dist_inky,True,20345.399780501277,4 BFS,Random Forest
+num__dist_clyde,True,10393.813221798771,4 BFS,Random Forest
+num__dist_min_amenaza,True,6928.486180822684,4 BFS,Random Forest
+num__dist_min_vulnerable,True,3774.041438674321,4 BFS,Random Forest
+num__amenazas_a_4,True,22438.550200435606,4 BFS,Random Forest
+num__salidas,False,22.838982062857824,4 BFS,Random Forest
+cat__direccion_E,True,238.87104342035457,4 BFS,Random Forest
+cat__direccion_N,True,98.82760068916397,4 BFS,Random Forest
+cat__direccion_O,True,108.89425675889062,4 BFS,Random Forest
+cat__direccion_S,False,2.550551490137043,4 BFS,Random Forest
+cat__blinky_direccion_fantasma_E,False,27.143227788270547,4 BFS,Random Forest
+cat__blinky_direccion_fantasma_N,True,251.28709626772834,4 BFS,Random Forest
+cat__blinky_direccion_fantasma_O,True,526.4950385748855,4 BFS,Random Forest
+cat__blinky_direccion_fantasma_S,False,18.637989956575836,4 BFS,Random Forest
+cat__pinky_direccion_fantasma_E,True,69.71972012198594,4 BFS,Random Forest
+cat__pinky_direccion_fantasma_N,True,210.6745229445071,4 BFS,Random Forest
+cat__pinky_direccion_fantasma_O,True,125.74540785296993,4 BFS,Random Forest
+cat__pinky_direccion_fantasma_S,False,45.05824054289105,4 BFS,Random Forest
+cat__inky_direccion_fantasma_E,False,12.458672124224826,4 BFS,Random Forest
+cat__inky_direccion_fantasma_N,True,115.71481917815714,4 BFS,Random Forest
+cat__inky_direccion_fantasma_O,False,0.268501934696678,4 BFS,Random Forest
+cat__inky_direccion_fantasma_S,True,404.5409172549414,4 BFS,Random Forest
+cat__clyde_direccion_fantasma_E,False,11.662139363364787,4 BFS,Random Forest
+cat__clyde_direccion_fantasma_N,False,58.42014017156514,4 BFS,Random Forest
+cat__clyde_direccion_fantasma_O,False,25.76563090539095,4 BFS,Random Forest
+cat__clyde_direccion_fantasma_S,False,0.12125397100123468,4 BFS,Random Forest
+cat__blinky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Random Forest
+cat__blinky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Random Forest
+cat__pinky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Random Forest
+cat__pinky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Random Forest
+cat__inky_estado_fantasma_normal,True,4210.682106284138,4 BFS,Random Forest
+cat__inky_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Random Forest
+cat__clyde_estado_fantasma_normal,True,4210.682106284138,4 BFS,Random Forest
+cat__clyde_estado_fantasma_vulnerable,True,4210.682106284099,4 BFS,Random Forest

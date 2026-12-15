@@ -1,0 +1,4 @@
+# Mantener los mismos bytes que se verificaron al preparar la entrega.
+*.csv -text
+*.joblib binary
+*.pdf binary
