@@ -34,8 +34,9 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validación al recargar el candidato. El conjunto de prueba permanece reservado para la fase 5.
 
 ## 5. Evaluación y persistencia · días 10–12
-- [ ] Medir accuracy, precision, recall, F1 y ROC-AUC para clase positiva, matriz y distribución. Interpretar falsos positivos y negativos, errores por mapa o estrategia y limitaciones. Exportar CSV y PDF.
-- [ ] Congelar modelo, transformaciones, orden, metadatos y umbral. Comparar probabilidades antes y después de recargar. Evaluar una sola solución en prueba interna. La evaluación privada se ejecuta durante la calificación sin reajuste.
+- [x] 5.1 · Mostrar en Evaluación las cinco métricas de validación, el mejor candidato, las gráficas y la tabla comparativa de los clasificadores y la referencia.
+- [ ] 5.2 · Presentar matriz de confusión y distribución de clases. Interpretar falsos positivos y negativos, errores por mapa o estrategia y limitaciones.
+- [ ] 5.3 · Congelar modelo, transformaciones, orden, metadatos y umbral. Comparar probabilidades antes y después de recargar. Evaluar una sola solución en prueba interna y exportar CSV y PDF. La evaluación privada se ejecuta durante la calificación sin reajuste.
 
 ## 6. Interfaz local · días 10–12
 - [ ] Completar en app.py Datos, Exploración, Entrenamiento con configuración y progreso, Evaluación con exportación y Predicción.

@@ -186,3 +186,9 @@ La comprobación verifica las huellas SHA-256 y reconstruye las particiones. Com
 ```
 
 La semilla, las versiones de las bibliotecas, la huella del paquete y las diferencias máximas observadas se guardan en el manifiesto. El candidato y el informe corresponden a validación. La prueba interna y la evaluación privada quedan fuera de estos comandos.
+
+## Fase 5.1 · Comparar resultados de validación
+
+Abre **Evaluación** en el menú lateral. La vista usa los resultados de la entrega de entrenamiento y comprueba la huella de `validacion.csv` contra `verificacion.json`. Puedes entrar directamente sin subir el ZIP. Las ejecuciones locales posteriores solo se reflejan aquí cuando se actualiza la entrega verificada.
+
+Las cinco tarjetas corresponden al candidato elegido por F1 y desempate por ROC-AUC. Selecciona una métrica para actualizar las dos gráficas. La primera compara todas las etapas y la segunda muestra los tres clasificadores junto a la referencia mayoritaria en la etapa elegida. La tabla incluye las 16 filas de validación. Al activar el filtro se muestran cuatro filas. Los controles solo cambian la visualización.

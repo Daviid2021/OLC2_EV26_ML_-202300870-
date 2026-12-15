@@ -8,9 +8,15 @@ from integracion import integrar
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
 secciones = {"Datos": "Datos · inspección de fuentes", "Exploración": "Exploración · fase 3",
-             "Entrenamiento": "Entrenamiento · fase 4"}
+             "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación · validación"}
 vista = st.sidebar.radio("Sección", list(secciones))
 st.header(secciones[vista])
+if vista == "Evaluación":
+    from vista_evaluacion import mostrar_evaluacion
+
+    mostrar_evaluacion()
+    st.stop()
+
 local = CARPETA_LOCAL.is_dir() and st.checkbox("Usar la carpeta local GhostPredict_Estudiantes")
 if local:
     st.caption(str(CARPETA_LOCAL))
