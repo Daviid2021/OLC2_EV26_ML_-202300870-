@@ -41,8 +41,10 @@ Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validaci�
 **Prueba interna.** Random Forest con BFS obtuvo F1 de 0,7008 y ROC-AUC de 0,8748 en 18 543 estados de 230 partidas independientes. La vista de evaluación consulta los resultados guardados.
 
 ## 6. Interfaz local · días 10–12
-- [ ] Completar en app.py Datos, Exploración, Entrenamiento con configuración y progreso, Evaluación con exportación y Predicción.
-- [ ] Reutilizar caracteristicas de distancias.py para inferencia. Editor gráfico de los cinco mapas, posiciones, direcciones, vulnerabilidad, recursos y demás campos del modelo. Permitir fantasmas juntos. Bloquear estados inválidos con mensajes concretos. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre. Sin simulación ni juego.
+- [x] 6.1 · Seleccionar y visualizar los cinco laberintos oficiales con coordenadas, personajes y recursos iniciales en Predicción.
+- [ ] 6.2 · Editar posiciones, direcciones, vulnerabilidad, recursos y demás campos del modelo. Permitir fantasmas juntos. Bloquear estados inválidos con mensajes concretos.
+- [ ] 6.3 · Reutilizar caracteristicas de distancias.py para inferencia. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre.
+- [ ] 6.4 · Revisar la presentación y navegación de Datos, Exploración, Entrenamiento, Evaluación y Predicción. Sin simulación ni juego.
 
 ## 7. Pruebas y entrega · días 13–14
 - [ ] Probar carga, validación, ausencia de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas.

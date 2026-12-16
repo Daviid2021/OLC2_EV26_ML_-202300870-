@@ -239,3 +239,11 @@ Para regenerar los reportes desde el registro guardado, ejecuta desde la raíz d
 ```
 
 El comando reutiliza `entregables/final/prueba.json`. Conserva ese archivo y el modelo juntos. Si no existe el registro, el comando está diseñado para efectuar la primera evaluación con los originales locales. Un archivo `prueba.en_proceso` indica una ejecución activa o interrumpida y bloquea los reintentos automáticos. La evaluación privada del auxiliar sigue pendiente para la calificación.
+
+## Fase 6.1 · Selección del laberinto
+
+Abre **Predicción** y selecciona M01, M02, M03, M04 o M05. El tablero muestra el estado inicial del mapa elegido sin requerir el ZIP de desarrollo. Las coordenadas empiezan en (0, 0) arriba a la izquierda. El eje x indica la columna y el eje y indica la fila.
+
+El círculo amarillo con la letra J identifica al jugador. Los hexágonos B, P, I y C representan a Blinky, Pinky, Inky y Clyde. Las paredes azules delimitan los pasillos. Los puntos blancos indican comida y los círculos dorados marcan las cuatro píldoras. Ocultar las coordenadas o los puntos solo cambia la vista.
+
+El recurso `recursos/laberintos.json` conserva la geometría y las posiciones iniciales de `maze_layouts.json` del paquete v1. Los cinco mapas comparten las posiciones iniciales. Se calcula la comida contando las celdas transitables sin personaje ni píldora. Esta vista permite revisar el escenario inicial. La edición del estado y la estimación del riesgo quedan para las siguientes subfases.

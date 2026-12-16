@@ -8,9 +8,16 @@ from integracion import integrar
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
 secciones = {"Datos": "Datos · inspección de fuentes", "Exploración": "Exploración · fase 3",
-             "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación"}
+             "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación",
+             "Predicción": "Predicción · selección del laberinto"}
 vista = st.sidebar.radio("Sección", list(secciones))
 st.header(secciones[vista])
+if vista == "Predicción":
+    from vista_laberinto import mostrar_laberinto
+
+    mostrar_laberinto()
+    st.stop()
+
 if vista == "Evaluación":
     from vista_evaluacion import mostrar_evaluacion
 
