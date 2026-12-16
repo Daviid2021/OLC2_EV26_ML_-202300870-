@@ -7,10 +7,63 @@ from streamlit.testing.v1 import AppTest
 
 from carga import CARPETA_LOCAL
 from limpieza import MAPAS
-from vista_laberinto import RECURSO, cargar_mapas, colocar, escenario
+from distancias import ENTRADAS, ESTADO
+from vista_laberinto import (RECURSO, cargar_mapas, colocar, escenario, preparar_estado,
+                             valores_iniciales)
 
 
 class Laberinto(unittest.TestCase):
+    def test_estado_observable_en_cada_mapa(self):
+        for mapa in cargar_mapas().values():
+            posiciones = escenario(mapa)[0]
+            valores = valores_iniciales(mapa)
+            valores.update(pierde_vida=1, partida_id=12)
+            fila = preparar_estado(mapa, posiciones, valores)
+            self.assertEqual(list(fila), ENTRADAS)
+            self.assertEqual(fila["pacman_x"], posiciones["Pac-Man"][0])
+            valores.update(comida_restante=0, pildoras_restantes=0, vidas=1, tiempo_poder=13,
+                           puntuacion=fila["comida_restante"]*10 + 400)
+            valores.update(dict.fromkeys(ESTADO, "vulnerable"))
+            self.assertEqual(preparar_estado(mapa, posiciones, valores)["vidas"], 1)
+
+    def test_errores_de_estado(self):
+        mapa = cargar_mapas()["M02"]
+        posiciones = escenario(mapa)[0]
+        valores = valores_iniciales(mapa)
+        for cambio in [dict(vidas=0), dict(vidas=4), dict(puntuacion=-1), dict(puntuacion=200),
+                       dict(comida_restante=82), dict(pildoras_restantes=5), dict(tiempo_poder=14),
+                       dict(tiempo_poder=1), dict(direccion="W"), dict(vidas=True),
+                       dict(blinky_estado_fantasma="vulnerable"), dict(inky_estado_fantasma="otro"),
+                       dict(pildoras_restantes=3, tiempo_poder=1, puntuacion=50),
+                       dict(comida_restante=80, puntuacion=0)]:
+            with self.subTest(cambio=cambio), self.assertRaises(ValueError):
+                preparar_estado(mapa, posiciones, {**valores, **cambio})
+        with self.assertRaisesRegex(ValueError, "pared"):
+            preparar_estado(mapa, {**posiciones, "Clyde": (0, 0)}, valores)
+
+    def test_editar_y_restablecer_un_solo_mapa(self):
+        app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=45).run()
+        app.sidebar.radio[0].set_value("Predicción").run()
+        app.number_input(key="M01_vidas").set_value(2).run()
+        app.selectbox[0].set_value("M02").run()
+        app.number_input(key="M02_tiempo_poder").set_value(5).run()
+        self.assertIn("píldora", app.error[0].value)
+        app.number_input(key="M02_pildoras_restantes").set_value(3)
+        app.number_input(key="M02_puntuacion").set_value(50).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(app.success)
+        for campo in ESTADO:
+            self.assertEqual(app.selectbox(key="M02_"+campo).value, "vulnerable")
+        app.selectbox(key="M02_direccion").set_value("O").run()
+        app.selectbox(key="M02_inky_estado_fantasma").set_value("normal").run()
+        self.assertIn("Inky", app.error[0].value)
+        app.button[0].click().run()
+        self.assertTrue(app.success)
+        self.assertEqual(app.selectbox(key="M02_direccion").value, "E")
+        self.assertEqual(app.number_input(key="M02_tiempo_poder").value, 0)
+        app.selectbox[0].set_value("M01").run()
+        self.assertEqual(app.number_input(key="M01_vidas").value, 2)
+
     def test_recursos_y_personajes(self):
         mapas = cargar_mapas()
         self.assertEqual(set(mapas), set(MAPAS))
@@ -81,6 +134,8 @@ class Laberinto(unittest.TestCase):
             self.assertEqual(datos["posiciones"]["Blinky"], [13, fila])
             tabla = app.table[0].value.set_index("Personaje")
             self.assertEqual(tabla.loc["Blinky", "Fila (y)"], fila)
+        app.button[0].click().run()
+        self.assertEqual(app.session_state["posiciones_por_mapa"]["M01"]["Blinky"], (13, 11))
 
     def test_cambiar_mapas_sin_cargar_datos(self):
         app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=45).run()

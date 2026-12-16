@@ -252,4 +252,17 @@ El recurso `recursos/laberintos.json` conserva la geometría y las posiciones in
 
 En **Predicción**, elige un **Personaje** y pulsa un pasillo. El contorno indica la ficha activa y la tabla muestra las coordenadas actuales. Las paredes bloquean la colocación. Para comprobar que los fantasmas pueden compartir una celda, selecciona a Blinky y pulsa la posición de Pinky en (13, 1). Verás ambas letras en la misma celda.
 
-Cada mapa conserva sus posiciones durante la sesión. Cambia de mapa y regresa para comprobarlo. La colocación no consume comida ni píldoras. Los contadores corresponden al escenario inicial. La edición de las demás variables y la estimación del riesgo quedan pendientes.
+Cada mapa conserva sus posiciones durante la sesión. Cambia de mapa y regresa para comprobarlo. La colocación no consume comida ni píldoras. Los puntos y las píldoras del dibujo corresponden al escenario inicial.
+
+## Fase 6.2.2 · Configuración del estado
+
+En **Predicción**, ajusta **Estado actual**. Puedes indicar de 1 a 3 vidas, la puntuación acumulada, la comida restante (de 0 al total inicial del mapa), de 0 a 4 píldoras y de 0 a 13 turnos de poder. Selecciona la última dirección de cada personaje. **Restablecer** recupera posiciones y valores iniciales solo en el mapa seleccionado.
+
+Para probar el editor, restablece M01, baja las píldoras a 3, indica 50 puntos y elige 5 turnos de poder. Los cuatro fantasmas pasan a vulnerables. Cambia uno a normal para comprobar el mensaje de error. Corrígelo para recuperar el aviso de estado válido.
+
+### Criterios de validación
+
+- El diccionario asigna 10 puntos por comida, 50 por píldora y 200 por fantasma comido. El editor muestra la suma de los dos primeros conceptos y valida la diferencia en múltiplos de 200. El poder activo o los puntos por fantasmas requieren al menos una píldora consumida.
+- En las partidas de entrenamiento de `folds.csv`, al unir por partida y turno los registros con tiempo de poder y estado del fantasma válidos, se observaron 356 339 registros normales sin poder y 56 508 vulnerables con poder. No se observaron combinaciones opuestas. El editor aplica esta coherencia a los cuatro fantasmas y permite revisar cada selector.
+- Los recursos se introducen como cantidades porque el modelo usa conteos. No necesita distancias a comida o píldoras. Se comprueban los campos actuales sin reconstruir la trayectoria de la partida.
+- Si hay errores, el editor muestra la causa y no entrega una fila. Si todo es válido, prepara las columnas de `distancias.ENTRADAS` en orden, sin etiquetas ni identificadores de partida. La estimación de riesgo queda para la fase 6.3.
