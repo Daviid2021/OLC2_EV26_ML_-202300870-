@@ -9,7 +9,7 @@ st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
 secciones = {"Datos": "Datos · inspección de fuentes", "Exploración": "Exploración · fase 3",
              "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación",
-             "Predicción": "Predicción · selección del laberinto"}
+             "Predicción": "Predicción · posición de personajes"}
 vista = st.sidebar.radio("Sección", list(secciones))
 st.header(secciones[vista])
 if vista == "Predicción":

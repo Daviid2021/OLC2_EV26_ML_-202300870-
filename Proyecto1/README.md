@@ -246,4 +246,10 @@ Abre **Predicción** y selecciona M01, M02, M03, M04 o M05. El tablero muestra e
 
 El círculo amarillo con la letra J identifica al jugador. Los hexágonos B, P, I y C representan a Blinky, Pinky, Inky y Clyde. Las paredes azules delimitan los pasillos. Los puntos blancos indican comida y los círculos dorados marcan las cuatro píldoras. Ocultar las coordenadas o los puntos solo cambia la vista.
 
-El recurso `recursos/laberintos.json` conserva la geometría y las posiciones iniciales de `maze_layouts.json` del paquete v1. Los cinco mapas comparten las posiciones iniciales. Se calcula la comida contando las celdas transitables sin personaje ni píldora. Esta vista permite revisar el escenario inicial. La edición del estado y la estimación del riesgo quedan para las siguientes subfases.
+El recurso `recursos/laberintos.json` conserva la geometría y las posiciones iniciales de `maze_layouts.json` del paquete v1. Los cinco mapas comparten las posiciones iniciales. Se calcula la comida contando las celdas transitables sin personaje ni píldora.
+
+## Fase 6.2.1 · Posición de personajes
+
+En **Predicción**, elige un **Personaje** y pulsa un pasillo. El contorno indica la ficha activa y la tabla muestra las coordenadas actuales. Las paredes bloquean la colocación. Para comprobar que los fantasmas pueden compartir una celda, selecciona a Blinky y pulsa la posición de Pinky en (13, 1). Verás ambas letras en la misma celda.
+
+Cada mapa conserva sus posiciones durante la sesión. Cambia de mapa y regresa para comprobarlo. La colocación no consume comida ni píldoras. Los contadores corresponden al escenario inicial. La edición de las demás variables y la estimación del riesgo quedan pendientes.

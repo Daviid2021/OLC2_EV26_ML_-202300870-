@@ -7,7 +7,7 @@ from streamlit.testing.v1 import AppTest
 
 from carga import CARPETA_LOCAL
 from limpieza import MAPAS
-from vista_laberinto import RECURSO, cargar_mapas, escenario
+from vista_laberinto import RECURSO, cargar_mapas, colocar, escenario
 
 
 class Laberinto(unittest.TestCase):
@@ -43,6 +43,45 @@ class Laberinto(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cargar_mapas(ruta)
 
+    def test_colocar_solo_al_seleccionado(self):
+        for clave, mapa in cargar_mapas().items():
+            iniciales = escenario(mapa)[0]
+            for nombre in iniciales:
+                destino = (13, 1) if nombre != "Pinky" else (13, 11)
+                evento = dict(mapa=clave, personaje=nombre, x=destino[0], y=destino[1])
+                nuevas = colocar(mapa, iniciales, nombre, evento)
+                self.assertEqual(nuevas, {**iniciales, nombre: destino})
+                self.assertEqual(list(nuevas.values()).count(destino), 2)
+                self.assertEqual(iniciales, escenario(mapa)[0])
+
+    def test_rechazar_pared_limites_y_clic_desactualizado(self):
+        mapa = cargar_mapas()["M01"]
+        iniciales = escenario(mapa)[0]
+        clic = dict(mapa="M01", personaje="Blinky", x=13, y=1)
+        for cambio in [dict(x=0), dict(x=-1), dict(x=15), dict(y=13), dict(y=-1),
+                       dict(x=True), dict(y=1.5), dict(mapa="M02"), dict(personaje="Pinky")]:
+            with self.subTest(cambio=cambio), self.assertRaises(ValueError):
+                colocar(mapa, iniciales, "Blinky", {**clic, **cambio})
+        self.assertEqual(iniciales, escenario(mapa)[0])
+
+    def test_evento_del_tablero_y_memoria_por_mapa(self):
+        app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=45).run()
+        app.sidebar.radio[0].set_value("Predicción").run()
+        app.selectbox[1].set_value("Blinky").run()
+        # AppTest no ofrece click para componentes HTML. Enviamos su evento JSON.
+        tablero = app.get("component_instance")[0].proto
+        estados = app._tree.get_widget_states()
+        evento = dict(mapa="M01", personaje="Blinky", x=13, y=1)
+        estados.widgets.add(id=tablero.id, json_value=json.dumps(evento))
+        app._run(estados)
+        for clave, fila in [("M01", 1), ("M02", 11), ("M01", 1)]:
+            app.selectbox[0].set_value(clave).run()
+            self.assertFalse(app.exception)
+            datos = json.loads(app.get("component_instance")[0].proto.json_args)
+            self.assertEqual(datos["posiciones"]["Blinky"], [13, fila])
+            tabla = app.table[0].value.set_index("Personaje")
+            self.assertEqual(tabla.loc["Blinky", "Fila (y)"], fila)
+
     def test_cambiar_mapas_sin_cargar_datos(self):
         app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=45).run()
         app.sidebar.radio[0].set_value("Predicción").run()
@@ -51,7 +90,7 @@ class Laberinto(unittest.TestCase):
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
             self.assertEqual([m.value for m in app.metric], [esperado, "4"])
-            self.assertEqual(len(app.get("imgs")), 1)
+            self.assertEqual(len(app.get("component_instance")), 1)
         app.checkbox[0].uncheck()
         app.checkbox[1].uncheck().run()
         self.assertFalse(app.exception)

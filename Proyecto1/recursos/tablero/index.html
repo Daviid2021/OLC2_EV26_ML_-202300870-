@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de posiciones</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font: 14px system-ui, sans-serif; }
+#panel { max-width: 680px; margin:auto; padding: 2%; background:#09172d; color:#c6d6ed; border-radius:15px; }
+#mapa { display:grid; gap:2px; container-type:inline-size; }
+.celda, .eje { width:100%; aspect-ratio:1; display:grid; place-items:center; min-width:0; }
+.eje { font-size:clamp(9px, 2.05cqw, 14px); font-variant-numeric:tabular-nums; color:#b7cbe6; }
+.pared { background:#194780; border:1px solid #3574c2; border-radius:14%; }
+button { cursor:pointer; background:#0c1b33; font:inherit; border:none; border-radius:15%; padding:0; }
+button:hover,button:focus-visible { background:#244469; outline:2px solid #fff; outline-offset:-2px; }
+button.activa { box-shadow:inset 0 0 0 2px var(--seleccion); }
+.comida, .pildora { border-radius:50%; aspect-ratio:1; width:14%; background:#dbe7fa; }
+.pildora { width:36%; background:#ffc461; box-shadow:0 0 0 .35cqw #584423; }
+.grupo { width:92%; height:92%; display:flex; flex-wrap:wrap; justify-content:center; align-content:center; }
+.ficha { display:grid; place-items:center; width:92%; aspect-ratio:1; font-size:2.95cqw; font-weight:800;
+         line-height:1; color:#07162e; clip-path:polygon(50% 0,96% 25%,96% 75%,50% 100%,4% 75%,4% 25%); }
+.jugador { border-radius:50%; clip-path:none; }
+.juntos .ficha { width:49%; font-size:1.7cqw; }
+.muchos .ficha { width:33%; font-size:1.2cqw; }
+#mensaje { margin:10px 0 1px; text-align:center; font-size:clamp(12px,2vw,14px); }
+</style>
+</head>
+<body>
+<div id="panel">
+  <div id="mapa" role="group" aria-label="Celdas del laberinto"></div>
+  <div id="mensaje" role="status"></div>
+</div>
+<script>
+const mapa = document.getElementById("mapa");
+const mensaje = document.getElementById("mensaje");
+function enviar(tipo, campos = {}) {
+  window.parent.postMessage({isStreamlitMessage:true, type:"streamlit:"+tipo, ...campos}, "*");
+}
+function crear(tipo, clase, texto="") {
+  const elemento = document.createElement(tipo);
+  elemento.className = clase;
+  elemento.textContent = texto;
+  return elemento;
+}
+function dibujar(datos) {
+  const {filas, marcas, colores, posiciones, seleccionado, coordenadas, puntos} = datos;
+  const foco = document.activeElement.id;
+  mapa.replaceChildren();
+  mapa.style.gridTemplateColumns = "repeat("+(filas[0].length+Number(coordenadas))+", minmax(0,1fr))";
+  mapa.style.setProperty("--seleccion", colores[seleccionado]);
+  if (coordenadas) {
+    mapa.append(crear("span","eje","y/x"));
+    for (let x=0; x<filas[0].length; x++) mapa.append(crear("span","eje",x));
+  }
+  const comida = new Set(datos.comida.map(p=>p.join(",")));
+  const pildoras = new Set(datos.pildoras.map(p=>p.join(",")));
+  filas.forEach((fila,y)=>{
+    if (coordenadas) mapa.append(crear("span","eje",y));
+    [...fila].forEach((simbolo,x)=>{
+      const pared = simbolo === "#";
+      const celda = crear(pared?"div":"button", pared?"celda pared":"celda");
+      const sitio = [x,y].join(",");
+      const ocupantes = Object.keys(posiciones).filter(n=>posiciones[n].join(",")===sitio);
+      celda.title = "("+x+", "+y+") · "+(pared?"Pared":ocupantes.join(", ") || "Pasillo");
+      mapa.append(celda);
+      if (pared) return;
+      celda.id = "celda-"+x+"-"+y;
+      celda.setAttribute("aria-label","Colocar a "+seleccionado+" en "+celda.title);
+      celda.classList.toggle("activa",ocupantes.includes(seleccionado));
+      if (ocupantes.length) {
+        const grupo = crear("span","grupo");
+        grupo.classList.toggle("juntos",ocupantes.length>1);
+        grupo.classList.toggle("muchos",ocupantes.length>4);
+        for (const nombre of ocupantes) {
+          const ficha = crear("span",nombre==="Pac-Man"?"ficha jugador":"ficha",marcas[nombre]);
+          ficha.style.backgroundColor = colores[nombre];
+          grupo.append(ficha);
+        }
+        celda.append(grupo);
+      } else if (pildoras.has(sitio)) celda.append(crear("span","pildora"));
+      else if (puntos && comida.has(sitio)) celda.append(crear("span","comida"));
+      celda.onclick = ()=>enviar("setComponentValue", {
+        dataType:"json", value:{x,y,personaje:seleccionado,mapa:datos.clave}
+      });
+    });
+  });
+  mensaje.textContent = seleccionado+" en ("+posiciones[seleccionado].join(", ")+") · Elige una celda libre de paredes";
+  if (foco) document.getElementById(foco)?.focus({preventScroll:true});
+}
+window.addEventListener("message",evento=>{
+  if (evento.source===window.parent && evento.data?.type==="streamlit:render") dibujar(evento.data.args);
+});
+new ResizeObserver(()=>enviar("setFrameHeight",{height:Math.ceil(document.body.getBoundingClientRect().height)}))
+    .observe(document.body);
+enviar("componentReady",{apiVersion:1});
+</script>
+</body>
+</html>

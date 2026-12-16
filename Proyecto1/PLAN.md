@@ -42,7 +42,8 @@ Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validaci�
 
 ## 6. Interfaz local · días 10–12
 - [x] 6.1 · Seleccionar y visualizar los cinco laberintos oficiales con coordenadas, personajes y recursos iniciales en Predicción.
-- [ ] 6.2 · Editar posiciones, direcciones, vulnerabilidad, recursos y demás campos del modelo. Permitir fantasmas juntos. Bloquear estados inválidos con mensajes concretos.
+- [x] 6.2.1 · Colocar personajes por clic en pasillos, permitir fantasmas juntos y conservar las posiciones de cada mapa durante la sesión.
+- [ ] 6.2.2 · Editar direcciones, vulnerabilidad, recursos y demás campos del modelo. Validar rangos y coherencia, explicar errores y permitir restablecer el estado.
 - [ ] 6.3 · Reutilizar caracteristicas de distancias.py para inferencia. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre.
 - [ ] 6.4 · Revisar la presentación y navegación de Datos, Exploración, Entrenamiento, Evaluación y Predicción. Sin simulación ni juego.
 
