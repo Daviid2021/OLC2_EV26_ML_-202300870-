@@ -31,12 +31,14 @@ Cada fase identifica qué cambia, cómo se comprueba y qué evidencia queda. Una
 - [x] 4.3 · Interfaz y documentación. Seleccionar clasificadores, consultar configuraciones, iniciar entrenamiento, mostrar progreso y descargar registros de validación.
 - [x] 4.4 · Preparar el candidato con sus transformaciones, los CSV de entrenamiento, el PDF de validación y el manifiesto de reproducción. Contrastar el modelo guardado y repetir el experimento sin evaluar la prueba interna.
 
-Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validación al recargar el candidato. El conjunto de prueba permanece reservado para la fase 5.
+Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validación al recargar el candidato. La prueba interna se reservó hasta congelar el candidato.
 
 ## 5. Evaluación y persistencia · días 10–12
 - [x] 5.1 · Mostrar en Evaluación las cinco métricas de validación, el mejor candidato, las gráficas y la tabla comparativa de los clasificadores y la referencia.
-- [ ] 5.2 · Presentar matriz de confusión y distribución de clases. Interpretar falsos positivos y negativos, errores por mapa o estrategia y limitaciones.
-- [ ] 5.3 · Congelar modelo, transformaciones, orden, metadatos y umbral. Comparar probabilidades antes y después de recargar. Evaluar una sola solución en prueba interna y exportar CSV y PDF. La evaluación privada se ejecuta durante la calificación sin reajuste.
+- [x] 5.2 · Presentar matriz de confusión y distribución de clases de validación. Interpretar falsos positivos y negativos, errores por mapa o estrategia y limitaciones.
+- [x] 5.3 · Congelar modelo, transformaciones, orden, metadatos y umbral. Comparar probabilidades antes y después de recargar. Evaluar una sola solución en prueba interna y exportar CSV y PDF. La evaluación privada se ejecuta durante la calificación sin reajuste.
+
+**Prueba interna.** Random Forest con BFS obtuvo F1 de 0,7008 y ROC-AUC de 0,8748 en 18 543 estados de 230 partidas independientes. La vista de evaluación consulta los resultados guardados.
 
 ## 6. Interfaz local · días 10–12
 - [ ] Completar en app.py Datos, Exploración, Entrenamiento con configuración y progreso, Evaluación con exportación y Predicción.

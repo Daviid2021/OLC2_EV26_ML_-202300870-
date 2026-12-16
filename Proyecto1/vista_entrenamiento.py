@@ -6,7 +6,7 @@ from entrenamiento import CONFIGURACIONES, MODELOS, RUTA, SEMILLA, ejecutar
 
 
 def mostrar_entrenamiento(datos, huella):
-    st.caption(f"Semilla {SEMILLA} · 3 folds por partida · 4 etapas · prueba interna reservada")
+    st.caption(f"Semilla {SEMILLA} · 3 folds por partida · 4 etapas · prueba interna excluida del entrenamiento")
     st.write("Selecciona los clasificadores. Cada uno se evalúa con limpieza básica, "
              "limpieza ampliada, selección ANOVA y dos alternativas de distancia con ajuste.")
     nombres = st.multiselect("Clasificadores", MODELOS, default=list(MODELOS))

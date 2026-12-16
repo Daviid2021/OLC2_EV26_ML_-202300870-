@@ -8,7 +8,7 @@ from integracion import integrar
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
 secciones = {"Datos": "Datos · inspección de fuentes", "Exploración": "Exploración · fase 3",
-             "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación · validación"}
+             "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación"}
 vista = st.sidebar.radio("Sección", list(secciones))
 st.header(secciones[vista])
 if vista == "Evaluación":
@@ -81,7 +81,7 @@ if vista == "Exploración":
         st.stop()
     with st.expander("Particiones por partida y control de fuga"):
         st.dataframe(resumen)
-        st.caption(f"Semilla {registro.semilla.iloc[0]} · 0 partidas compartidas · prueba reservada")
+        st.caption(f"Semilla {registro.semilla.iloc[0]} · 0 partidas compartidas · prueba excluida del análisis")
         descargar(registro, "particiones")
     mostrar(*analisis, *calidad)
     st.stop()

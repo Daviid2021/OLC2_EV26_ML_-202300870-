@@ -192,3 +192,50 @@ La semilla, las versiones de las bibliotecas, la huella del paquete y las difere
 Abre **Evaluación** en el menú lateral. La vista usa los resultados de la entrega de entrenamiento y comprueba la huella de `validacion.csv` contra `verificacion.json`. Puedes entrar directamente sin subir el ZIP. Las ejecuciones locales posteriores solo se reflejan aquí cuando se actualiza la entrega verificada.
 
 Las cinco tarjetas corresponden al candidato elegido por F1 y desempate por ROC-AUC. Selecciona una métrica para actualizar las dos gráficas. La primera compara todas las etapas y la segunda muestra los tres clasificadores junto a la referencia mayoritaria en la etapa elegida. La tabla incluye las 16 filas de validación. Al activar el filtro se muestran cuatro filas. Los controles solo cambian la visualización.
+
+## Fase 5.2 · Matriz de confusión y errores de validación
+
+En **Evaluación → Análisis de errores** puedes filtrar por mapa, estrategia o ambos. La matriz y la distribución de clases se actualizan con la selección. Las gráficas comparan los grupos que quedan disponibles. Para volver a ver la comparación completa selecciona **Todos** y **Todas**.
+
+El desglose corresponde al candidato Random Forest con BFS y al umbral guardado de aproximadamente 0,4116. Las filas representan la etiqueta real y las columnas indican si se emitió una alerta. Se incluyeron los 18 268 estados de las 229 partidas de validación.
+
+| Resultado real | Sin alerta | Con alerta | Estados |
+|---|---:|---:|---:|
+| Sin pérdida (0) | 10 164 | 2 107 | 12 271 (67,17 %) |
+| Con pérdida (1) | 1 486 | 4 511 | 5 997 (32,83 %) |
+
+- **Falsos positivos.** El modelo alertó en 2 107 de los 12 271 estados sin pérdida (17,17 %). El mapa M03 tuvo la mayor tasa de falsas alertas (23,10 %) y la estrategia híbrida alcanzó el 19,29 %. Las alertas innecesarias pueden reducir la confianza del usuario.
+- **Falsos negativos.** El modelo omitió 1 486 de los 5 997 estados positivos (24,78 %). La tasa de omisiones fue mayor en M05 (34,61 %) y en la estrategia recolector (36,24 %). En esos casos el usuario recibiría una estimación por debajo del umbral antes de una pérdida de vida.
+
+Cada porcentaje usa como denominador los estados de la clase real correspondiente en el grupo. Si la clase está ausente, la tasa queda sin definir. Las ventanas de diez turnos pueden compartir una misma muerte y las partidas largas aportan más estados. Las diferencias entre grupos son descriptivas y no establecen causalidad. El modelo y su umbral se eligieron en validación, así que estas cifras pueden sobreestimar el rendimiento en partidas nuevas.
+
+El archivo `entregables/entrenamiento/errores_validacion.json` conserva solo conteos agregados y referencias a la ejecución. Permite abrir la vista sin cargar el ZIP ni ejecutar el modelo. Si regeneras la entrega de entrenamiento, actualiza también este archivo desde la raíz del repositorio con el paquete original disponible.
+
+```powershell
+.\.python\python.exe Proyecto1/errores_validacion.py
+```
+
+El comando verifica las huellas del paquete y del candidato, utiliza el umbral almacenado y predice únicamente sobre validación. Comprueba los cuatro totales de la matriz, las partidas y los estados antes de guardar el desglose. No reentrena ni evalúa la prueba interna.
+
+## Fase 5.3 · Modelo congelado y prueba interna
+
+Selecciona **Evaluación → Prueba interna** para consultar las cinco métricas y descargar el [informe PDF](entregables/final/prueba.pdf), las [métricas CSV](entregables/final/prueba.csv) y el [desglose CSV](entregables/final/errores_prueba.csv). Los filtros solo afectan al análisis por grupo. La vista lee el informe guardado y comprueba la huella del modelo, sin cargar el paquete de desarrollo ni volver a predecir.
+
+Se congeló el candidato Random Forest con BFS, 60 árboles, profundidad máxima 14, max_features log2 y umbral 0,4115824431143734. El artefacto `entregables/final/modelo.joblib` conserva el pipeline ajustado, las columnas en orden, los mapas y el umbral. Su SHA-256 coincide con el candidato de la fase 4. Las probabilidades de los 18 268 estados de validación cambiaron como máximo 3,33 × 10⁻¹⁶ al recargarlo y ninguna clasificación cambió.
+
+Las 230 partidas de prueba quedaron fuera del entrenamiento y de la selección. Se evaluó el modelo congelado una vez sobre sus 18 543 estados. No se modificaron las variables, los hiperparámetros ni el umbral a partir de estos resultados.
+
+| Conjunto | Exactitud | Precisión | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|
+| Validación | 0,8033 | 0,6816 | 0,7522 | 0,7152 | 0,8807 |
+| Prueba interna | 0,7990 | 0,6773 | 0,7260 | 0,7008 | 0,8748 |
+
+El F1 bajó 1,44 puntos porcentuales. El modelo detectó 4 366 de los 6 014 estados positivos y omitió 1 648. Entre 12 529 estados negativos, hubo 10 449 aciertos y 2 080 falsas alertas. La mayor tasa de omisiones por mapa fue la de M05 (33,93 %). Por estrategia, el modelo omitió el 38,12 % de los positivos con recolector frente al 14,33 % con evasivo. Las ventanas comparten turnos y las tasas cuentan estados, por lo que estas diferencias no prueban causalidad ni representan muertes distintas.
+
+Para regenerar los reportes desde el registro guardado, ejecuta desde la raíz del repositorio
+
+```powershell
+.\.python\python.exe Proyecto1/evaluacion_final.py
+```
+
+El comando reutiliza `entregables/final/prueba.json`. Conserva ese archivo y el modelo juntos. Si no existe el registro, el comando está diseñado para efectuar la primera evaluación con los originales locales. Un archivo `prueba.en_proceso` indica una ejecución activa o interrumpida y bloquea los reintentos automáticos. La evaluación privada del auxiliar sigue pendiente para la calificación.

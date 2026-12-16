@@ -1,0 +1,187 @@
+{
+  "modelo_sha256": "c5cac0f1174171e7e5b8ed11afb78a86204d927aab41464148d7781f5a51fbae",
+  "paquete_sha256": "48f84cca0bbe1cf981aa8453310ee4aac681c2600b3ae05646cadb9d1a4e90d8",
+  "umbral": 0.4115824431143734,
+  "grupos": [
+    {
+      "mapa_id": "M01",
+      "estrategia": "aleatorio",
+      "partidas": 10,
+      "tn": 411,
+      "fp": 84,
+      "fn": 53,
+      "tp": 207
+    },
+    {
+      "mapa_id": "M01",
+      "estrategia": "evasivo",
+      "partidas": 17,
+      "tn": 844,
+      "fp": 152,
+      "fn": 88,
+      "tp": 356
+    },
+    {
+      "mapa_id": "M01",
+      "estrategia": "hibrido",
+      "partidas": 11,
+      "tn": 534,
+      "fp": 92,
+      "fn": 52,
+      "tp": 247
+    },
+    {
+      "mapa_id": "M01",
+      "estrategia": "recolector",
+      "partidas": 11,
+      "tn": 402,
+      "fp": 92,
+      "fn": 121,
+      "tp": 181
+    },
+    {
+      "mapa_id": "M02",
+      "estrategia": "aleatorio",
+      "partidas": 6,
+      "tn": 333,
+      "fp": 57,
+      "fn": 32,
+      "tp": 134
+    },
+    {
+      "mapa_id": "M02",
+      "estrategia": "evasivo",
+      "partidas": 13,
+      "tn": 633,
+      "fp": 53,
+      "fn": 55,
+      "tp": 297
+    },
+    {
+      "mapa_id": "M02",
+      "estrategia": "hibrido",
+      "partidas": 13,
+      "tn": 861,
+      "fp": 106,
+      "fn": 52,
+      "tp": 278
+    },
+    {
+      "mapa_id": "M02",
+      "estrategia": "recolector",
+      "partidas": 11,
+      "tn": 458,
+      "fp": 66,
+      "fn": 68,
+      "tp": 234
+    },
+    {
+      "mapa_id": "M03",
+      "estrategia": "aleatorio",
+      "partidas": 7,
+      "tn": 288,
+      "fp": 41,
+      "fn": 50,
+      "tp": 140
+    },
+    {
+      "mapa_id": "M03",
+      "estrategia": "evasivo",
+      "partidas": 9,
+      "tn": 445,
+      "fp": 134,
+      "fn": 34,
+      "tp": 202
+    },
+    {
+      "mapa_id": "M03",
+      "estrategia": "hibrido",
+      "partidas": 11,
+      "tn": 754,
+      "fp": 293,
+      "fn": 67,
+      "tp": 191
+    },
+    {
+      "mapa_id": "M03",
+      "estrategia": "recolector",
+      "partidas": 14,
+      "tn": 467,
+      "fp": 119,
+      "fn": 142,
+      "tp": 220
+    },
+    {
+      "mapa_id": "M04",
+      "estrategia": "aleatorio",
+      "partidas": 13,
+      "tn": 445,
+      "fp": 105,
+      "fn": 84,
+      "tp": 265
+    },
+    {
+      "mapa_id": "M04",
+      "estrategia": "evasivo",
+      "partidas": 13,
+      "tn": 330,
+      "fp": 89,
+      "fn": 42,
+      "tp": 303
+    },
+    {
+      "mapa_id": "M04",
+      "estrategia": "hibrido",
+      "partidas": 11,
+      "tn": 382,
+      "fp": 117,
+      "fn": 52,
+      "tp": 244
+    },
+    {
+      "mapa_id": "M04",
+      "estrategia": "recolector",
+      "partidas": 15,
+      "tn": 469,
+      "fp": 53,
+      "fn": 97,
+      "tp": 262
+    },
+    {
+      "mapa_id": "M05",
+      "estrategia": "aleatorio",
+      "partidas": 12,
+      "tn": 334,
+      "fp": 18,
+      "fn": 136,
+      "tp": 185
+    },
+    {
+      "mapa_id": "M05",
+      "estrategia": "evasivo",
+      "partidas": 13,
+      "tn": 866,
+      "fp": 235,
+      "fn": 49,
+      "tp": 274
+    },
+    {
+      "mapa_id": "M05",
+      "estrategia": "hibrido",
+      "partidas": 8,
+      "tn": 486,
+      "fp": 113,
+      "fn": 50,
+      "tp": 150
+    },
+    {
+      "mapa_id": "M05",
+      "estrategia": "recolector",
+      "partidas": 11,
+      "tn": 422,
+      "fp": 88,
+      "fn": 162,
+      "tp": 141
+    }
+  ]
+}
