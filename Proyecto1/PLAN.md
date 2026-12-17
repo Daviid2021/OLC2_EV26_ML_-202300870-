@@ -44,8 +44,8 @@ Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validaci�
 - [x] 6.1 · Seleccionar y visualizar los cinco laberintos oficiales con coordenadas, personajes y recursos iniciales en Predicción.
 - [x] 6.2.1 · Colocar personajes por clic en pasillos, permitir fantasmas juntos y conservar las posiciones de cada mapa durante la sesión.
 - [x] 6.2.2 · Editar direcciones, vulnerabilidad, recursos y demás campos del modelo. Validar rangos y coherencia, explicar errores y permitir restablecer el estado.
-- [ ] 6.3 · Reutilizar caracteristicas de distancias.py para inferencia. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre.
-- [ ] 6.4 · Revisar la presentación y navegación de Datos, Exploración, Entrenamiento, Evaluación y Predicción. Sin simulación ni juego.
+- [x] 6.3 · Reutilizar caracteristicas de distancias.py para inferencia. Mostrar modelo, clase, probabilidad positiva, umbral y advertencia de incertidumbre.
+- [x] 6.4 · Revisar la presentación y navegación de Datos, Exploración, Entrenamiento, Evaluación y Predicción. Sin simulación ni juego.
 
 ## 7. Pruebas y entrega · días 13–14
 - [ ] Probar carga, validación, ausencia de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas.

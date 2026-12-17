@@ -7,15 +7,25 @@ from integracion import integrar
 
 st.set_page_config(page_title="GhostPredict", layout="wide")
 st.title("GhostPredict")
-secciones = {"Datos": "Datos · inspección de fuentes", "Exploración": "Exploración · fase 3",
-             "Entrenamiento": "Entrenamiento · fase 4", "Evaluación": "Evaluación",
-             "Predicción": "Predicción · configuración del estado"}
+secciones = {
+    "Datos": "Revisa las fuentes y pulsa Integrar y validar para habilitar el análisis y el entrenamiento.",
+    "Exploración": "Examina las distribuciones y relaciones en las partidas de entrenamiento.",
+    "Entrenamiento": "Compara clasificadores con las mismas particiones y consulta los experimentos guardados.",
+    "Evaluación": "Consulta la validación, los errores y la prueba interna de la entrega guardada.",
+    "Predicción": "Configura un estado y estima si se perderá al menos una vida en los próximos diez turnos.",
+}
 vista = st.sidebar.radio("Sección", list(secciones))
-st.header(secciones[vista])
+st.sidebar.divider()
+st.sidebar.markdown("**Paquete de desarrollo**")
+integrado = st.session_state.get("paquete_integrado")
+st.sidebar.caption(f"Integrado · {integrado[:12]}" if integrado else "Pendiente de integración")
+st.sidebar.caption("Evaluación y Predicción usan los archivos de la entrega y funcionan sin cargar el ZIP.")
+st.header(vista)
+st.caption(secciones[vista])
 if vista == "Predicción":
-    from vista_laberinto import mostrar_laberinto
+    from prediccion import mostrar_prediccion
 
-    mostrar_laberinto()
+    mostrar_prediccion()
     st.stop()
 
 if vista == "Evaluación":
@@ -23,15 +33,6 @@ if vista == "Evaluación":
 
     mostrar_evaluacion()
     st.stop()
-
-local = CARPETA_LOCAL.is_dir() and st.checkbox("Usar la carpeta local GhostPredict_Estudiantes")
-if local:
-    st.caption(str(CARPETA_LOCAL))
-else:
-    archivo = st.file_uploader("GhostPredict_Estudiantes.zip", type="zip")
-    if archivo is None:
-        st.info("Se esperan cinco archivos CSV, los mapas JSON, el diccionario y las instrucciones.")
-        st.stop()
 
 
 @st.cache_data(show_spinner="Comprobando las fuentes…", max_entries=1)
@@ -41,12 +42,6 @@ def inspeccionar(datos):
     return ruta.stem, *auditar(tablas), textos
 
 
-try:
-    datos = empaquetar(CARPETA_LOCAL) if local else archivo.getvalue()
-    huella, fuentes, variables, documentos = inspeccionar(datos)
-except (OSError, ValueError, BadZipFile, RuntimeError) as error:
-    st.error(f"No se pudo procesar el paquete. {error}")
-    st.stop()
 @st.cache_data(show_spinner="Validando dominios y uniendo fuentes…", max_entries=1)
 def procesar(datos):
     tablas, textos = cargar(datos)
@@ -62,10 +57,14 @@ def explorar(datos):
     return preparar_eda(base, tablas, textos)
 
 
-if vista == "Entrenamiento":
-    if st.session_state.get("paquete_integrado") != huella:
-        st.info("Primero pulsa Integrar y validar en Datos con este mismo paquete.")
+if vista in ("Exploración", "Entrenamiento"):
+    if not integrado:
+        st.info("Abre Datos, selecciona el paquete y pulsa Integrar y validar.")
         st.stop()
+    datos = st.session_state["datos_integrados"]
+    huella = integrado
+
+if vista == "Entrenamiento":
     from vista_entrenamiento import mostrar_entrenamiento
 
     try:
@@ -76,9 +75,6 @@ if vista == "Entrenamiento":
 
 
 if vista == "Exploración":
-    if st.session_state.get("paquete_integrado") != huella:
-        st.info("Primero pulsa Integrar y validar en Datos con este mismo paquete.")
-        st.stop()
     from vista_exploracion import descargar, mostrar
 
     try:
@@ -93,6 +89,32 @@ if vista == "Exploración":
     mostrar(*analisis, *calidad)
     st.stop()
 
+if integrado:
+    datos = st.session_state["datos_integrados"]
+    if st.button("Cambiar paquete"):
+        for clave in ("paquete_integrado", "datos_integrados", "ultimo_entrenamiento"):
+            st.session_state.pop(clave, None)
+        st.rerun()
+else:
+    local = CARPETA_LOCAL.is_dir() and st.checkbox("Usar la carpeta local GhostPredict_Estudiantes")
+    if local:
+        st.caption(str(CARPETA_LOCAL))
+    else:
+        archivo = st.file_uploader("GhostPredict_Estudiantes.zip", type="zip")
+        if archivo is None:
+            st.info("Se esperan cinco archivos CSV, los mapas JSON, el diccionario y las instrucciones.")
+            st.stop()
+    try:
+        datos = empaquetar(CARPETA_LOCAL) if local else archivo.getvalue()
+    except (OSError, ValueError, RuntimeError) as error:
+        st.error(f"No se pudo leer el paquete. {error}")
+        st.stop()
+
+try:
+    huella, fuentes, variables, documentos = inspeccionar(datos)
+except (OSError, ValueError, BadZipFile, RuntimeError) as error:
+    st.error(f"No se pudo procesar el paquete. {error}")
+    st.stop()
 st.caption(f"SHA-256 del original · {huella}")
 st.subheader("Inventario antes de la limpieza")
 st.dataframe(fuentes, hide_index=True, use_container_width=True)
@@ -113,15 +135,18 @@ for nombre, contenido in documentos.items():
 
 
 st.divider()
-st.header("Fase 2 · Integración y limpieza")
-if st.button("Integrar y validar", type="primary"):
-    st.session_state["paquete_integrado"] = huella
-if st.session_state.get("paquete_integrado") == huella:
+st.header("Integración y limpieza")
+if integrado or st.button("Integrar y validar", type="primary"):
     try:
         resultado = procesar(datos)
     except (ValueError, KeyError, TypeError, IndexError) as error:
         st.error(f"Revisa la estructura y el diccionario del paquete. Detalle — {error}")
         st.stop()
+    if not integrado:
+        st.session_state["datos_integrados"] = datos
+        st.session_state["paquete_integrado"] = huella
+        st.rerun()
+    st.success("Paquete integrado. Ya puedes abrir Exploración o Entrenamiento.")
     base, descartes = resultado["estados"], resultado["descartes"]
     a, b, c, d = st.columns(4)
     a.metric("Partidas conservadas", f"{base.partida_id.nunique():,}")

@@ -265,4 +265,18 @@ Para probar el editor, restablece M01, baja las píldoras a 3, indica 50 puntos 
 - El diccionario asigna 10 puntos por comida, 50 por píldora y 200 por fantasma comido. El editor muestra la suma de los dos primeros conceptos y valida la diferencia en múltiplos de 200. El poder activo o los puntos por fantasmas requieren al menos una píldora consumida.
 - En las partidas de entrenamiento de `folds.csv`, al unir por partida y turno los registros con tiempo de poder y estado del fantasma válidos, se observaron 356 339 registros normales sin poder y 56 508 vulnerables con poder. No se observaron combinaciones opuestas. El editor aplica esta coherencia a los cuatro fantasmas y permite revisar cada selector.
 - Los recursos se introducen como cantidades porque el modelo usa conteos. No necesita distancias a comida o píldoras. Se comprueban los campos actuales sin reconstruir la trayectoria de la partida.
-- Si hay errores, el editor muestra la causa y no entrega una fila. Si todo es válido, prepara las columnas de `distancias.ENTRADAS` en orden, sin etiquetas ni identificadores de partida. La estimación de riesgo queda para la fase 6.3.
+- Si hay errores, el editor muestra la causa y no entrega una fila. Si todo es válido, prepara las columnas de `distancias.ENTRADAS` en orden, sin etiquetas ni identificadores de partida.
+
+## Fase 6.3 · Estimación del riesgo
+
+Abre **Predicción**, configura el estado y pulsa **Estimar riesgo** debajo de los controles. Para comparar dos escenarios, restablece M01 y consulta el riesgo inicial. Después coloca a los cuatro fantasmas en (1, 2) y vuelve a consultar. El resultado anterior desaparece al editar. Si el botón está desactivado, corrige el error indicado.
+
+La probabilidad corresponde a perder al menos una vida entre t+1 y t+10. La clase 1 indica que se alcanzó o superó el umbral elegido en validación. La clase 0 indica que el riesgo quedó por debajo. Los porcentajes se redondean para la pantalla y la decisión usa los valores completos. Una alerta puede ser falsa y una clase 0 puede omitir una pérdida.
+
+El módulo `prediccion.py` comprueba la huella SHA-256 del modelo contra `entregables/final/prueba.json`, carga `modelo.joblib` y verifica la geometría del mapa y la configuración. Usa `preprocesamiento.matriz` para calcular las mismas características BFS que en evaluación. El pipeline guardado transforma las columnas y obtiene la probabilidad de la clase positiva con Random Forest. Esta consulta no entrena, modifica archivos ni repite la prueba interna. Si falta un archivo o hay discrepancias, recupera ambos archivos de la misma entrega de confianza.
+
+## Fase 6.4 · Navegación
+
+En **Datos**, elige la carpeta local o el ZIP y pulsa **Integrar y validar**. La barra lateral identifica el paquete integrado por los primeros caracteres de su SHA-256. **Exploración** y **Entrenamiento** reutilizan ese paquete durante la sesión. Para sustituirlo, vuelve a **Datos** y pulsa **Cambiar paquete**. Esto libera la selección en memoria y conserva los originales guardados.
+
+Puedes abrir **Evaluación** y **Predicción** directamente con los archivos incluidos en la entrega. Entrenar un candidato nuevo no reemplaza el modelo final.
