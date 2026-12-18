@@ -280,3 +280,25 @@ El módulo `prediccion.py` comprueba la huella SHA-256 del modelo contra `entreg
 En **Datos**, elige la carpeta local o el ZIP y pulsa **Integrar y validar**. La barra lateral identifica el paquete integrado por los primeros caracteres de su SHA-256. **Exploración** y **Entrenamiento** reutilizan ese paquete durante la sesión. Para sustituirlo, vuelve a **Datos** y pulsa **Cambiar paquete**. Esto libera la selección en memoria y conserva los originales guardados.
 
 Puedes abrir **Evaluación** y **Predicción** directamente con los archivos incluidos en la entrega. Entrenar un candidato nuevo no reemplaza el modelo final.
+
+## Fase 7.1 · Pruebas de entrega
+
+El 17 de diciembre de 2026 se verificó el proyecto en Windows con Python 3.12.10 y CPU local. Se exportó `Proyecto1` desde el commit `e422ce1` y se incluyeron los controles de esta fase. La copia usó un intérprete portátil aislado y bibliotecas instaladas en un directorio vacío con pip. SciPy quedó fijado en 1.18.1, la versión registrada en el modelo y obtenida en la instalación limpia.
+
+| Entorno | Aprobadas | Omitidas | Fallidas |
+|---|---:|---:|---:|
+| Copia aislada sin los originales | 48 | 5 | 0 |
+| Desarrollo con el paquete v1 | 53 | 0 | 0 |
+
+Las cinco omisiones requieren archivos externos al repositorio. Tres comprueban la integración con datos originales, una compara los mapas y otra recorre las vistas con el paquete integrado. Para repetirlas, coloca la carpeta descomprimida `GhostPredict_Estudiantes` junto a la raíz del repositorio. El editor y la inferencia funcionan en ambos entornos.
+
+Después de seguir **Ejecutar localmente**, desde `Proyecto1` con el entorno virtual ejecuta lo siguiente.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m unittest discover -s . -v
+```
+
+Para comprobar el modelo con los originales, ejecuta también `.\.venv\Scripts\python.exe verificar_entrenamiento.py --entrega`. La verificación reprodujo en validación el F1 de 0,715180 y ROC-AUC de 0,880707 con umbral 0,411582. Se reutilizó el modelo guardado sin entrenar ni volver a evaluar la prueba interna.
+
+Las pruebas de `test_entrega.py` contrastan las versiones, huellas y selección de validación con la entrega final. También comprueban que la inferencia no llame a `Pipeline.fit` y que agregar una etiqueta, identificadores o datos futuros al formulario no altere el estado ni la predicción. Las pruebas de Streamlit usan AppTest y eventos del componente. La revisión visual en navegador queda para el manual de usuario.

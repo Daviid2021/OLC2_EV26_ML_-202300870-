@@ -48,9 +48,9 @@ Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validaci�
 - [x] 6.4 · Revisar la presentación y navegación de Datos, Exploración, Entrenamiento, Evaluación y Predicción. Sin simulación ni juego.
 
 ## 7. Pruebas y entrega · días 13–14
-- [ ] Probar carga, validación, ausencia de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas.
-- [ ] Completar README, manual técnico con decisiones y evidencia, manual de usuario con capturas y errores frecuentes, artefacto, reportes y registro experimental.
-- [ ] Verificar repositorio privado (nombre propuesto OLC2_EV26_ML_<carnet>), acceso del auxiliar, Release v1.0.0 con artefactos y enlace por UEDI antes del cierre oficial. No publicar datos privados. Trabajo individual con historial Git.
+- [x] 7.1 · Probar carga, validación, controles de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas. [Resultados y comandos](README.md#fase-71--pruebas-de-entrega).
+- [ ] 7.2 · Completar README, manual técnico con decisiones y evidencia, manual de usuario con capturas y errores frecuentes, artefacto, reportes y registro experimental.
+- [ ] 7.3 · Verificar repositorio privado (nombre propuesto OLC2_EV26_ML_<carnet>), acceso del auxiliar, Release v1.0.0 con artefactos y enlace por UEDI antes del cierre oficial. No publicar datos privados. Trabajo individual con historial Git.
 
 ## Control de rúbrica
 
