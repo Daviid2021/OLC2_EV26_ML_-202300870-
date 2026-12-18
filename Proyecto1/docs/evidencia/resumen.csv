@@ -1,0 +1,4 @@
+﻿conjunto,partidas,estados,porcentaje
+Entrenamiento,1071,87562,70.0
+Validación,229,18268,14.967320261437909
+Prueba,230,18543,15.032679738562091

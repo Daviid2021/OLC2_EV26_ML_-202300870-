@@ -1,0 +1,6 @@
+﻿fuente,antes,despues,duplicados_exactos,duplicados_normalizados
+games.csv,1575,1530,45,0
+game_metadata.csv,1575,1530,45,0
+pacman_states.csv,142381,138234,4147,0
+ghost_states.csv,569524,552936,16588,0
+game_events.csv,40393,39217,1176,0

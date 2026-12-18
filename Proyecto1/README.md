@@ -1,5 +1,9 @@
 # GhostPredict
 
+[Manual de usuario](docs/MANUAL_USUARIO.md) · [Manual técnico](docs/MANUAL_TECNICO.md) · [Revisión de la rúbrica](docs/RUBRICA.md)
+
+Para probar el modelo guardado, abre **Predicción** y pulsa **Estimar riesgo**. Esta consulta funciona sin el paquete de desarrollo. Para reproducir el análisis y el entrenamiento, inicia en **Datos**.
+
 El objetivo es estimar si se pierde al menos una vida entre t+1 y t+10 inclusive para cada par (partida_id, turno). Se conserva la etiqueta suministrada. Consulta el [plan y la rúbrica](PLAN.md).
 
 ## Ejecutar localmente

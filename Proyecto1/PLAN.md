@@ -49,7 +49,9 @@ Se verificaron las 1 071 partidas de los folds y se reprodujo el F1 de validaci�
 
 ## 7. Pruebas y entrega · días 13–14
 - [x] 7.1 · Probar carga, validación, controles de fuga, persistencia e inferencia en CPU local. Reproducir desde instalación limpia. Sin API de IA, servicios de pago, modelos preentrenados ni predicciones por reglas. [Resultados y comandos](README.md#fase-71--pruebas-de-entrega).
-- [ ] 7.2 · Completar README, manual técnico con decisiones y evidencia, manual de usuario con capturas y errores frecuentes, artefacto, reportes y registro experimental.
+- [x] 7.2.1 · Reunir decisiones, experimentos y reportes en el [manual técnico](docs/MANUAL_TECNICO.md). Vincular las evidencias de los [diez criterios](docs/RUBRICA.md).
+- [x] 7.2.2 · Documentar instalación, flujo de las cinco vistas, ejemplos de predicción y errores frecuentes en el [manual de usuario](docs/MANUAL_USUARIO.md) y actualizar el README.
+- [ ] 7.2.3 · Incorporar y revisar capturas reales de las cinco vistas en el manual de usuario.
 - [ ] 7.3 · Verificar repositorio privado (nombre propuesto OLC2_EV26_ML_<carnet>), acceso del auxiliar, Release v1.0.0 con artefactos y enlace por UEDI antes del cierre oficial. No publicar datos privados. Trabajo individual con historial Git.
 
 ## Control de rúbrica
