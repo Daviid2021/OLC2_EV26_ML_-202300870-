@@ -22,8 +22,10 @@ Los puntos corresponden al máximo del enunciado. La calificación depende de la
 
 Los CSV de [evidencia](evidencia/) son resúmenes del paquete v1. Los de limpieza describen las fuentes de desarrollo. Los de EDA describen entrenamiento, excepto el resumen del reparto. Para regenerarlos con los originales locales se ejecutan `integracion.py` y `exploracion.py`. Las salidas quedan en datos/fase2 y datos/fase3 bajo la huella del paquete. No publicar los archivos originales ni las tablas individuales de estados.
 
+El [manual de usuario](MANUAL_USUARIO.md) incluye nueve capturas de las cinco vistas. Las figuras 1 y 9 muestran el editor de M01 y la comparación de validación, respectivamente.
+
 ### Comprobaciones pendientes
 
-- [ ] Capturas de las cinco vistas en el manual de usuario. En Datos mostrar los recuentos tras integrar. En Exploración mostrar Distancias. En Entrenamiento mostrar la serie completa. En Evaluación mostrar la matriz. En Predicción mostrar el editor y el resultado. Ocultar rutas personales y filas de datos originales.
+- [ ] Para ampliar la evidencia visual, capturar Exploración → Distancias, Evaluación → Análisis de errores con la matriz y Predicción después de pulsar Estimar riesgo.
 - [ ] Verificar en GitHub el repositorio privado, el acceso del auxiliar y el Release v1.0.0. Comprobar los enlaces de descarga y entregar por UEDI dentro del plazo oficial.
 - [ ] Demostrar la aplicación y conservar el modelo sin ajustes ante el conjunto privado del auxiliar.

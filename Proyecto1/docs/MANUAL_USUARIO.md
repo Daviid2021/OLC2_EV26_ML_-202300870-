@@ -29,7 +29,9 @@ Abre la dirección local que aparece en la terminal. Mantén la terminal abierta
 4. En **Personaje**, elige a Blinky y pulsa el pasillo situado justo debajo de la ficha amarilla, en (1, 2). Repite con Pinky, Inky y Clyde. Los cuatro pueden compartir esa celda. Verifica sus coordenadas en **Posiciones actuales**.
 5. Pulsa **Estimar riesgo** otra vez. Al editar se quita el resultado anterior para evitar confundir dos estados.
 
-![Plano inicial de M01 con el jugador en la columna 1, fila 1 y los cuatro fantasmas en sus posiciones de inicio](figuras/m01.png)
+![Editor de M01 con el selector de personaje, el tablero y la tabla de posiciones actuales](figuras/prediccion-editor.png)
+
+*Figura 1. Editor de Predicción.* El contorno amarillo señala al personaje seleccionado. Desplázate hacia abajo hasta **Estado actual** para ajustar los valores y consultar el riesgo.
 
 *Referencia del tablero M01.* J representa al jugador. B, P, I y C identifican a los fantasmas. El primer número es la columna y el segundo la fila. El origen (0, 0) está arriba a la izquierda. Las paredes azules bloquean la colocación. Los puntos claros y los círculos dorados indican la distribución inicial de comida y píldoras.
 
@@ -60,6 +62,14 @@ Estos resultados corresponden al modelo incluido. El porcentaje siempre expresa 
 4. Despliega los informes para ver causas y descargar CSV. La vista previa muestra hasta 100 filas. Conserva los datos originales y las exportaciones detalladas fuera del repositorio.
 5. Cuando la barra lateral indique **Integrado**, puedes cambiar de sección. Para usar otra entrada vuelve a Datos y pulsa **Cambiar paquete**.
 
+![Calidad de games.csv antes de integrar, con el selector de fuente y los faltantes por variable](figuras/datos-calidad.png)
+
+*Figura 2. Calidad antes de integrar.* En **games.csv**, la fila de agresividad muestra 40 valores faltantes (2,54 %). Puedes cambiar de fuente para revisar las otras tablas.
+
+![Confirmación de integración con 124 373 estados conservados y 13 861 descartados](figuras/datos-integracion.png)
+
+*Figura 3. Resultado de la integración.* El aviso verde confirma que ya puedes abrir Exploración y Entrenamiento. Un estado puede tener varias incidencias, por lo que sumar las causas puede dar un total mayor que el de estados descartados.
+
 ## Exploración · Comparar estados
 
 Abre **Particiones por partida y control de fuga** para comprobar qué grupos se separaron. Los gráficos de análisis se calculan con las partidas de entrenamiento.
@@ -72,6 +82,22 @@ Abre **Particiones por partida y control de fuga** para comprobar qué grupos se
 | Distancias | Selecciona M02 y compara la distancia a Pinky. El camino transitable rodea paredes que Manhattan ignora. |
 | Selección | Consulta la asociación de cada variable con la clase. El entrenamiento vuelve a calcularla dentro de sus particiones. |
 
+![Resumen de entrenamiento y distribución de la variable pierde_vida en Clases y grupos](figuras/exploracion-clases.png)
+
+*Figura 4. Distribución del objetivo.* De los 87 562 estados de entrenamiento, 28 161 tienen etiqueta 1 (32,16 %). Las siguientes gráficas muestran cómo varía esa proporción entre grupos.
+
+![Gráfica de la tasa de pérdida de vida y tabla de recuentos para los cinco mapas](figuras/exploracion-mapa.png)
+
+*Figura 5. Comparación por mapa.* M04 tiene la mayor proporción de pérdidas (39,70 %). La tabla expresa la tasa como fracción y la gráfica como porcentaje.
+
+![Tasas y cantidades de estados por estrategia de movimiento](figuras/exploracion-estrategia.png)
+
+*Figura 6. Estrategias.* Recolector registra un 39,01 % de estados positivos y la estrategia híbrida un 26,83 %. Consulta también la columna de estados para saber cuántas observaciones sustentan cada barra.
+
+![Porcentaje de pérdidas según el número de amenazas a cuatro pasos o menos](figuras/exploracion-amenazas.png)
+
+*Figura 7. Amenazas cercanas.* La proporción sube de 16,26 % sin amenazas a 61,94 % con una. Son frecuencias históricas del grupo. Para estimar el riesgo de una posición concreta usa Predicción.
+
 ## Entrenamiento · Ejecutar un experimento
 
 1. Mantén seleccionados los tres clasificadores para la comparación completa. Puedes elegir uno para realizar una ejecución parcial.
@@ -80,6 +106,10 @@ Abre **Particiones por partida y control de fuga** para comprobar qué grupos se
 
 Cada ejecución queda asociada al paquete y la serie. Si necesitas conservar una ejecución anterior de la misma serie, descarga sus registros antes de repetirla. La sección Predicción sigue usando el modelo final de la entrega.
 
+![Los tres clasificadores seleccionados y la serie completa con Random Forest como candidato](figuras/entrenamiento-completa.png)
+
+*Figura 8. Resultados guardados.* Al elegir **completa** se muestra el candidato de validación. En esta ejecución ganó Random Forest con BFS, F1 de 0,7152 y umbral de 0,4116.
+
 ## Evaluación · Interpretar y exportar
 
 Puedes entrar sin cargar datos. **Comparación** permite cambiar la métrica y la etapa de validación. El ganador permanece fijo al cambiar el gráfico. **Análisis de errores** permite elegir mapa y estrategia. La matriz presenta la clase real en las filas y la predicción en las columnas.
@@ -87,6 +117,10 @@ Puedes entrar sin cargar datos. **Comparación** permite cambiar la métrica y l
 - Un **falso positivo** es una alerta sin pérdida posterior. Un **falso negativo** es una pérdida que pasó sin alerta.
 - La **precisión** indica cuántas alertas acertaron. El **recall** indica cuántas pérdidas se detectaron. **F1** combina ambas medidas.
 - En **Prueba interna**, consulta el resultado de las 230 partidas reservadas. Usa **Métricas CSV**, **Errores CSV** o **Informe PDF** para guardar el informe correspondiente. El resultado de prueba se consulta desde archivos ya evaluados.
+
+![Comparación de clasificadores con F1 seleccionado y métricas de Random Forest sobre 229 partidas de validación](figuras/evaluacion-validacion.png)
+
+*Figura 9. Comparación en validación.* El F1 de 71,52 % corresponde a los 18 268 estados de validación. Abre **Análisis de errores** para ver la matriz de confusión o **Prueba interna** para consultar las partidas reservadas.
 
 ## Solución de problemas
 
